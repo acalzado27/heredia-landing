@@ -11,6 +11,7 @@
   var FORM = (me && me.dataset.form) || "https://dariboo.app/api/public/form/Y9U71_Jh-ybw";
   var WA = (me && me.dataset.wa) || "14847940719";
   var CLASE = (me && me.dataset.clase) || "clase-gratis/";
+  var DESCARGA = (me && me.dataset.descarga) || "";
   var DIAS = 3, ARMAR_MS = 10000, CEL_MS = 50000;
   var KEY = "hff_salida", OK = "hff_ok";
 
@@ -26,7 +27,7 @@
   } : {
     kick: "Antes de irte",
     title: "Tu cupo en la clase gratis está a un paso",
-    text: "Déjanos tu nombre y tu WhatsApp. Te mandamos la fecha, el enlace de Zoom y tu regalo.",
+    text: "Déjanos tu nombre y tu WhatsApp. Te mandamos la fecha y el enlace de Zoom, y te llevas al instante tu regalo: la calculadora de Fix & Flip en Excel.",
     btn: "Reservar mi cupo gratis",
     alt: "",
     msg: "Clase gratis Fix & Flip – registro rápido (ventana de salida: solo nombre y WhatsApp)",
@@ -56,7 +57,7 @@
     ".hs-tel{display:grid;grid-template-columns:104px minmax(0,1fr);gap:8px}" +
     ".hs-btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:52px;margin-top:18px;border:0;border-radius:10px;background:#f26b1d;color:#fff;font:600 16px Poppins,sans-serif;cursor:pointer;text-decoration:none}" +
     ".hs-btn:hover{background:#ff7a2e}.hs-btn[disabled]{opacity:.7;cursor:wait}" +
-    ".hs-btn.wa{background:#1f9d55}.hs-btn.wa:hover{background:#178246}" +
+    ".hs-btn.wa{background:#1f9d55}.hs-btn.wa:hover{background:#178246}.hs-dl+.hs-btn.wa{margin-top:10px;background:transparent;border:1.5px solid rgba(255,255,255,.3)}.hs-dl+.hs-btn.wa:hover{border-color:#1f9d55;background:rgba(31,157,85,.12)}" +
     ".hs-err{color:#ff9a8a;font-size:13.5px;min-height:0;margin-top:8px}" +
     ".hs-fine{font-size:12px!important;color:#8e9ab0!important;margin-top:12px!important;line-height:1.45}" +
     ".hs-pie{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-top:12px}" +
@@ -111,8 +112,10 @@
         '<div class="hs-paso2" hidden role="status" aria-live="polite">' +
           '<span class="hs-kick">Listo</span>' +
           '<h2 class="hs-gracias"></h2>' +
-          '<p>Te escribimos por WhatsApp muy pronto. Si quieres adelantarte, escríbenos tú.</p>' +
-          '<a class="hs-btn wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
+          (DESCARGA ? '<p>Tu cupo quedó registrado. Aquí tienes tu regalo; la fecha y el enlace de Zoom te llegan por WhatsApp.</p>' +
+            '<a class="hs-btn hs-dl" href="' + DESCARGA + '" download>Descargar la calculadora (Excel)</a>'
+          : '<p>Te escribimos por WhatsApp muy pronto. Si quieres adelantarte, escríbenos tú.</p>') +
+          '<a class="hs-btn wa hs-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
           '<div class="hs-pie"><span></span><button class="hs-no" type="button">Cerrar</button></div>' +
         '</div>' +
       '</div>';
@@ -165,8 +168,10 @@
         guardar(OK); track(T.ev);
         q(".hs-paso1").hidden = true; q(".hs-paso2").hidden = false;
         q(".hs-gracias").textContent = "¡Gracias, " + nombre.split(" ")[0] + "!";
-        q(".hs-paso2 .hs-btn").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.wa + " Soy " + nombre + ".");
-        q(".hs-paso2 .hs-btn").focus({ preventScroll: true });
+        q(".hs-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.wa + " Soy " + nombre + ".");
+        var dl = q(".hs-dl");
+        if (dl) dl.addEventListener("click", function () { track("DescargaCalculadora", true); });
+        (dl || q(".hs-wa")).focus({ preventScroll: true });
       })
       .catch(function (x) {
         btn.disabled = false; btn.textContent = T.btn;

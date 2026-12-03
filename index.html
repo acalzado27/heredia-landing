@@ -186,6 +186,9 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .obra .btn{margin-top:24px}
 .send-err{color:#c8321b;font-size:14px;margin-top:10px;text-align:center;min-height:0}
 .hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.tlink{color:#ffb27a;font-weight:600;text-decoration:none;white-space:nowrap}.tlink:hover{text-decoration:underline}
+.price .alt{display:block;text-align:center;margin-top:12px;color:#ffb27a;font-weight:600;font-size:15px;text-decoration:none}.price .alt:hover{text-decoration:underline}
+.tlink2{color:#a8460b;font-weight:600}
 @media(max-width:860px){.obra{grid-template-columns:minmax(0,1fr)}.player{max-width:340px}}
 @media(max-width:600px){.reel{flex-direction:column;align-items:flex-start}.phone-v{width:min(200px,56vw)}.shots{gap:8px}}
 @media(max-width:860px){.grid,.offer,.bio{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.jump{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
@@ -198,7 +201,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
   <div class="wrap">
     <div class="top">
       <span class="logo"><img src="media/logo.png" width="440" height="299" alt="Heredia Fix and Flip"></span>
-      <span class="tag">Andrea Heredia · La Patrona del Flip</span>
+      <span class="tag">Andrea Heredia · La Patrona del Flip · <a class="tlink" href="taller/">Taller completo ($997)</a></span>
     </div>
     <div class="grid">
       <div>
@@ -262,6 +265,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
           <p id="done-text">Únete al grupo de WhatsApp de la clase. Ahí enviamos el enlace de Zoom, los recordatorios y tu regalo.</p>
           <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Unirme al grupo de WhatsApp</a>
           <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Agregar la clase a mi calendario</a>
+          <p class="fine"><a class="tlink2" href="taller/">¿Ya estás decidido? Mira el taller completo de 4 semanas →</a></p>
           <p class="fine" id="wa-fine">Si el botón no abre, copia este enlace: <span id="walink"></span></p>
         </div>
       </div>
@@ -348,7 +352,8 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
         <div class="row"><span>Idioma</span><b>Español</b></div>
         <p class="now">$997</p>
         <p class="was">Precio especial de lanzamiento. Precio regular <s>$1,200</s></p>
-        <a class="btn" href="#registro">Empieza con la clase gratis</a>
+        <a class="btn" href="taller/">Ver el taller e inscribirme</a>
+        <a class="alt" href="#registro">O empieza con la clase gratis</a>
         <p class="note">Incluye: material digital, calculadora de inversiones en Excel, modelos de contratos, análisis de proyectos reales, preguntas y respuestas, grupo privado de WhatsApp y grabaciones.</p>
       </aside>
     </div>

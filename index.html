@@ -1,0 +1,618 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clase gratis de Fix and Flip · Andrea Heredia, La Patrona del Flip</title>
+<meta name="description" content="Clase gratis en vivo con Andrea Heredia, La Patrona del Flip: de cero a tu primera inversión inmobiliaria en Estados Unidos. En español y por Zoom.">
+<meta name="theme-color" content="#0c1a33">
+<link rel="icon" href="media/icono.png">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_US">
+<meta property="og:site_name" content="Heredia Fix and Flip">
+<meta property="og:title" content="Clase gratis: de cero a tu primera inversión inmobiliaria en EE. UU.">
+<meta property="og:description" content="En vivo por Zoom y en español, con Andrea Heredia, La Patrona del Flip. Casas reales, números reales.">
+<meta property="og:image" content="media/og.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: directa, franca, de obra; "no vendo humo".
+   IDEA: hoja de proyecto de una casa: cuadrícula de plano, cifras de obra, sello naranja.
+   PICTURE: el formulario de inscripción como la hoja principal, junto al título y la cuenta regresiva.
+   COLOUR and TYPE: azul marino del logo, blanco, naranja de obra de acento; Archivo ancho en mayúsculas para títulos, Inter para texto.
+   LAYOUT: banda azul (título + formulario + cifras), luego bandas: cómo funciona, aprenderás, casos, taller, instructora, para quién, preguntas, cierre, legal. */
+:root{color-scheme:light dark;
+--navy:#0c1a33;--org:#f26b1d;--org2:#d9570c;
+--bg:light-dark(#ffffff,#0a1428);--soft:light-dark(#f2f4f8,#101e38);--ink:light-dark(#0c1a33,#eef2f8);--mute:light-dark(#4a5670,#a9b4c8);--line:light-dark(#d9dee8,#24385e);--card:light-dark(#ffffff,#0f1d38)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:16px}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-transform:uppercase}
+h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;text-transform:uppercase}
+h3{font-size:19px;font-weight:700}
+p{margin:0}
+.wrap{max-width:1180px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--org);color:#fff;font:700 17px Archivo,Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--org2)}
+.btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
+.btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
+.pend{border:2px dashed #f2a06b;border-radius:12px;background:repeating-linear-gradient(45deg,rgba(242,107,29,.06) 0 12px,transparent 12px 24px);display:grid;place-content:center;text-align:center;color:#c2580f;font-size:14px;font-weight:600;padding:18px}
+
+/* hero */
+.hero{background:var(--navy);color:#fff;position:relative;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
+.top{position:relative;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:clamp(28px,4vw,48px)}
+.logo{background:#fff;border-radius:12px;padding:8px 14px;display:inline-flex}
+.logo img{height:52px;width:auto;display:block}
+.tag{font-size:14px;color:#c9d3e6}
+.grid{position:relative;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,4vw,56px);align-items:start}
+.lead{font-size:19px;color:#d7deeb;margin-top:18px;max-width:34em}
+.facts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px;padding:0;list-style:none}
+.facts li{border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:7px 14px;font-size:14px;white-space:nowrap}
+.video{margin-top:26px;aspect-ratio:16/9;border-radius:14px;overflow:hidden;background:#000}
+.video iframe{width:100%;height:100%;border:0;display:block}
+.video.pend{background:rgba(255,255,255,.04);color:#ffb27a;border-color:rgba(255,178,122,.6)}
+.quote{margin-top:26px;border-left:4px solid var(--org);padding:4px 0 4px 16px;font-size:18px}
+.quote span{display:block;font-size:14px;color:#c9d3e6;margin-top:4px}
+.jump{display:none;margin-top:22px}
+.stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15);border-radius:14px;overflow:hidden;margin-top:clamp(32px,4vw,52px)}
+.stats div{background:var(--navy);padding:18px 20px}
+.stats b{display:block;font:800 clamp(30px,4vw,42px)/1 Archivo,sans-serif;color:var(--org);white-space:nowrap}
+.stats span{font-size:14px;color:#c9d3e6}
+.stats .empty b{color:rgba(255,178,122,.55)}
+
+/* form */
+.sheet{background:#fff;color:#0c1a33;border-radius:16px;padding:clamp(20px,3vw,30px);box-shadow:0 24px 60px rgba(0,0,0,.35);position:relative}
+.sheet::after{content:"";position:absolute;left:18px;right:18px;top:0;height:6px;background:var(--org);border-radius:0 0 6px 6px}
+.sheet h2{font-size:24px;text-transform:none;margin-top:6px}
+.when{margin:12px 0 4px;padding:12px 14px;background:#f2f4f8;border-radius:10px;font-weight:600;font-size:15px}
+.when small{display:block;font-weight:400;color:#4a5670;font-size:13px}
+.count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px;text-align:center}
+.count div{background:#0c1a33;color:#fff;border-radius:8px;padding:6px 0}
+.count b{display:block;font:800 22px/1.1 Archivo,sans-serif}
+.count span{font-size:11px;color:#c9d3e6}
+.gift{display:flex;gap:10px;align-items:center;background:#fff1e8;color:#8a3b08;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:12px}
+.gift svg{flex:none}
+label{display:block;font-weight:600;font-size:14px;margin:14px 0 6px}
+input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #cdd4e0;border-radius:10px;font:16px Inter,sans-serif;color:#0c1a33;background:#fff}
+input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
+.err{color:#c8321b;font-size:13px;min-height:18px;margin-top:4px}
+.phone{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
+.ok-box{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:13px;color:#4a5670;margin-top:14px;line-height:1.45}
+.ok-box input{width:20px;min-height:20px;height:20px;flex:none;margin-top:1px;accent-color:#f26b1d}
+.ok-box a{color:#0c1a33}
+.sheet .btn{width:100%;margin-top:16px;font-size:18px}
+.fine{font-size:13px;color:#4a5670;margin-top:12px;text-align:center}
+.done{display:none;text-align:center;padding:10px 0}
+.done .step{display:inline-block;background:#fff1e8;color:#a8460b;font-weight:700;font-size:13px;padding:4px 12px;border-radius:999px}
+.done h2{margin:14px 0 8px}
+.done p{color:#4a5670}
+.done .btn{margin-top:14px}
+.done .btn.ghost{border-color:#cdd4e0;color:#0c1a33;min-height:48px;font-size:16px}
+.wa{background:#1f9d55}.wa:hover{background:#178246}
+.sheet.ok form{display:none}.sheet.ok .done{display:block}
+
+/* sections */
+.soft{background:var(--soft)}
+.head{max-width:720px;margin-bottom:clamp(24px,3vw,40px)}
+.head p{color:var(--mute);font-size:18px;margin-top:12px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
+.steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;counter-increment:s}
+.steps li::before{content:counter(s);display:grid;place-content:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px Archivo,sans-serif;margin-bottom:12px}
+:root[data-theme=dark] .steps li::before{background:var(--org)}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{background:var(--org)}}
+.steps p{color:var(--mute);margin-top:6px}
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.learn li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 20px 20px 56px;position:relative;font-weight:500}
+.learn li::before{content:"";position:absolute;left:20px;top:22px;width:22px;height:22px;border-radius:6px;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/16px no-repeat}
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:20px}
+.case{background:var(--card);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.ba{display:grid;grid-template-columns:1fr 1fr;gap:2px;background:var(--line)}
+.ba figure{margin:0;position:relative;aspect-ratio:4/3;background:var(--soft)}
+.ba img{width:100%;height:100%;object-fit:cover;display:block}
+.ba figcaption{position:absolute;left:8px;top:8px;background:rgba(12,26,51,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.ba .pend{height:100%;border-radius:0;border-width:0}
+.nums{padding:16px 18px}
+.nums h3{font-size:17px;margin-bottom:10px}
+.nums div{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}
+.nums div b{white-space:nowrap;font-variant-numeric:tabular-nums}
+.nums .gain b{color:#1f9d55}
+.offer{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr);gap:clamp(20px,3vw,40px);align-items:start}
+.cols{columns:2 260px;column-gap:32px;padding:0;margin:0;list-style:none}
+.cols li{break-inside:avoid;padding:10px 0 10px 28px;border-bottom:1px solid var(--line);position:relative}
+.cols li::before{content:"";position:absolute;left:4px;top:19px;width:10px;height:10px;border:2.5px solid var(--org);border-radius:2px}
+.price{background:var(--navy);color:#fff;border-radius:16px;padding:28px}
+.price .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
+.price .row b{white-space:nowrap}
+.now{font:800 clamp(44px,6vw,60px)/1 Archivo,sans-serif;margin:18px 0 4px;white-space:nowrap}
+.was{color:#c9d3e6;font-size:15px}.was s{white-space:nowrap}
+.price .btn{width:100%;margin-top:20px}
+.price .note{font-size:13px;color:#c9d3e6;margin-top:10px;text-align:center}
+.bio{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
+.portrait{aspect-ratio:4/5;max-width:360px;width:100%;border-radius:20px;overflow:hidden;position:relative;background:var(--navy)}
+.portrait img{width:100%;height:100%;object-fit:cover;display:block}
+.portrait .badge{position:absolute;left:14px;bottom:14px;background:var(--org);color:#fff;border-radius:12px;padding:8px 14px;font:800 15px Archivo,sans-serif}
+.portrait.pend{background:var(--soft)}
+.bio p+p{margin-top:14px}.bio .big{font-size:22px;font-weight:600;font-family:Archivo,sans-serif;line-height:1.3;margin-top:16px}
+.fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.fit>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
+.fit ul{margin:12px 0 0;padding-left:20px}.fit li{margin:6px 0}
+.no h3{color:var(--mute)}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font:700 26px Archivo,sans-serif;color:var(--org)}
+details[open] summary::after{content:"–"}
+details p{padding:0 0 18px;color:var(--mute);max-width:62em}
+.faq{max-width:860px}
+.final{background:var(--navy);color:#fff;text-align:center}
+.final p{color:#d7deeb;font-size:18px;margin:14px auto 26px;max-width:36em}
+.legal{max-width:860px;font-size:14px;color:var(--mute)}
+.legal h3{font-size:16px;color:var(--ink)}
+.legal details p{font-size:14px}
+footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-align:center}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:5;display:none;gap:10px;align-items:center;justify-content:space-between;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--navy);color:#fff;box-shadow:0 -8px 24px rgba(0,0,0,.25);font-size:14px}
+.bar .btn{min-height:44px;padding:0 18px;font-size:15px}
+.bar.show{display:flex}
+/* video de obra en la portada */
+.reel{display:flex;gap:20px;align-items:center;margin-top:28px}
+.phone-v{position:relative;flex:none;width:200px;aspect-ratio:9/16;border-radius:22px;overflow:hidden;background:#000;border:4px solid rgba(255,255,255,.14);box-shadow:0 18px 40px rgba(0,0,0,.4)}
+.phone-v video{width:100%;height:100%;object-fit:cover;display:block}
+.phone-v .live{position:absolute;left:10px;top:10px;background:rgba(12,26,51,.85);color:#fff;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;display:flex;gap:6px;align-items:center}
+.phone-v .live::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--org)}
+.reel .quote{margin-top:0}
+.reel .see{display:inline-block;margin-top:14px;color:#ffb27a;font-weight:600;text-decoration:none;font-size:15px}
+.reel .see:hover{text-decoration:underline}
+/* sección de la obra */
+.obra{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
+.player{position:relative;max-width:380px;width:100%;margin:0 auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(12,26,51,.28)}
+.player video{width:100%;height:100%;object-fit:cover;display:block}
+.player .play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(12,26,51,0) 40%,rgba(12,26,51,.75));color:#fff;font:700 16px Archivo,Inter,sans-serif;cursor:pointer}
+.player .play span{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--org);box-shadow:0 10px 30px rgba(242,107,29,.45);transition:transform .15s}
+.player .play:hover span{transform:scale(1.06)}
+.player.on .play{display:none}
+.shots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:22px}
+.shots figure{margin:0;border-radius:14px;overflow:hidden;aspect-ratio:3/4;position:relative;background:var(--soft)}
+.shots img{width:100%;height:100%;object-fit:cover;display:block}
+.shots figcaption{position:absolute;left:8px;bottom:8px;background:rgba(12,26,51,.85);color:#fff;font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.ticks{list-style:none;padding:0;margin:20px 0 0}
+.ticks li{padding:8px 0 8px 32px;position:relative;border-bottom:1px solid var(--line)}
+.ticks li::before{content:"";position:absolute;left:0;top:11px;width:20px;height:20px;border-radius:6px;background:var(--org) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12.5l4.2 4.2L19 7' fill='none' stroke='white' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat}
+.obra .btn{margin-top:24px}
+.send-err{color:#c8321b;font-size:14px;margin-top:10px;text-align:center;min-height:0}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+@media(max-width:860px){.obra{grid-template-columns:minmax(0,1fr)}.player{max-width:340px}}
+@media(max-width:600px){.reel{flex-direction:column;align-items:flex-start}.phone-v{width:min(200px,56vw)}.shots{gap:8px}}
+@media(max-width:860px){.grid,.offer,.bio{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.jump{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.fit{grid-template-columns:minmax(0,1fr)}.logo img{height:42px}.lead{font-size:17px}}
+</style>
+</head>
+<body>
+
+<header class="band hero" id="inicio">
+  <div class="wrap">
+    <div class="top">
+      <span class="logo"><img src="media/logo.png" width="440" height="299" alt="Heredia Fix and Flip"></span>
+      <span class="tag">Andrea Heredia · La Patrona del Flip</span>
+    </div>
+    <div class="grid">
+      <div>
+        <h1>De cero a tu primera inversión inmobiliaria en Estados Unidos</h1>
+        <p class="lead">Clase gratis y en vivo por Zoom. Aprende cómo se compra una casa dañada, se remodela y se vende con ganancia, con estrategias reales y en español.</p>
+        <ul class="facts"><li>100% en español</li><li>En vivo por Zoom</li><li>16 años de experiencia</li><li>Sin necesidad de licencia</li></ul>
+        <a class="btn jump" href="#registro">Reservar mi cupo gratis</a>
+        <div class="reel">
+          <div class="phone-v">
+            <video src="media/obra-loop.mp4" poster="media/obra-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido de una casa remodelada por Andrea Heredia"></video>
+            <span class="live">Obra real</span>
+          </div>
+          <div>
+            <p class="quote">"No vendo humo. Enseño lo que hago, no solamente lo que sé."<span>— Andrea Heredia, La Patrona del Flip</span></p>
+            <a class="see" href="#obra">Mira el recorrido completo de la casa →</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="sheet" id="registro">
+        <form id="f" novalidate>
+          <h2>Reserva tu cupo gratis</h2>
+          <div class="when"><span id="fecha"></span><small id="hora"></small></div>
+          <div class="count" id="count" aria-label="Tiempo para la clase"></div>
+          <div class="gift"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11h16v10H4zM3 7h18v4H3zM12 7v14M12 7c-1.5-3-5-3.5-5-1s3 1 5 1c2 0 5 1.5 5-1s-3.5-2-5 1z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg><span id="regalo"></span></div>
+          <label for="nombre">Nombre</label>
+          <input id="nombre" name="nombre" autocomplete="name" required>
+          <div class="err" id="e-nombre"></div>
+          <label for="tel">WhatsApp</label>
+          <div class="phone">
+            <select id="pais" name="pais" aria-label="Código de país">
+              <option value="+1">🇺🇸 +1</option><option value="+1">🇵🇷 +1</option><option value="+1">🇩🇴 +1</option><option value="+52">🇲🇽 +52</option><option value="+57">🇨🇴 +57</option><option value="+503">🇸🇻 +503</option><option value="+502">🇬🇹 +502</option><option value="+504">🇭🇳 +504</option>
+            </select>
+            <input id="tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(484) 000-0000" required>
+          </div>
+          <div class="err" id="e-tel"></div>
+          <label for="email">Correo electrónico</label>
+          <input id="email" name="email" type="email" autocomplete="email" required>
+          <div class="err" id="e-email"></div>
+          <label for="estado">¿En qué estado vives?</label>
+          <select id="estado" name="estado" required><option value="">Elige tu estado</option></select>
+          <div class="err" id="e-estado"></div>
+          <label for="etapa">¿En qué etapa estás?</label>
+          <select id="etapa" name="etapa" required>
+            <option value="">Elige una opción</option>
+            <option>Empezando de cero</option>
+            <option>Tengo algo de capital ahorrado</option>
+            <option>Ya hice mi primera inversión</option>
+          </select>
+          <div class="err" id="e-etapa"></div>
+          <label class="ok-box"><input type="checkbox" id="acepto" required> <span>Acepto recibir mensajes por WhatsApp, texto y correo de Heredia Fix and Flip sobre la clase y el taller. Puedo darme de baja cuando quiera respondiendo BAJA. Pueden aplicar cargos de mensajes y datos. Ver <a href="#legal">privacidad y términos</a>.</span></label>
+          <div class="err" id="e-acepto"></div>
+          <div class="hp" aria-hidden="true"><label for="website">No llenar</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+          <button class="btn" type="submit">Quiero mi cupo gratis</button>
+          <p class="send-err" id="send-err" role="alert"></p>
+          <p class="fine">Te enviaremos el enlace de la clase por WhatsApp. Cero spam.</p>
+        </form>
+        <div class="done" role="status" aria-live="polite">
+          <span class="step" id="done-step">Paso 2 de 2</span>
+          <h2 id="done-title">¡Ya casi! Falta un paso</h2>
+          <p id="done-text">Únete al grupo de WhatsApp de la clase. Ahí enviamos el enlace de Zoom, los recordatorios y tu regalo.</p>
+          <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Unirme al grupo de WhatsApp</a>
+          <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Agregar la clase a mi calendario</a>
+          <p class="fine" id="wa-fine">Si el botón no abre, copia este enlace: <span id="walink"></span></p>
+        </div>
+      </div>
+    </div>
+    <div class="stats" id="stats"></div>
+  </div>
+</header>
+
+<section class="band" id="obra">
+  <div class="wrap obra">
+    <div class="player" id="player">
+      <video id="obra-video" src="media/obra-completa.mp4" poster="media/obra-completa.jpg" playsinline preload="none" aria-label="Recorrido completo de una casa remodelada por Andrea Heredia"></video>
+      <button class="play" type="button" id="play" aria-label="Ver el recorrido de la casa"><span><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l10.5-6.5z" fill="#fff"/></svg></span>Ver el recorrido · 1:25</button>
+    </div>
+    <div>
+      <div class="head" style="margin-bottom:0">
+        <h2>Así queda una casa cuando se hace bien</h2>
+        <p>Este es uno de los proyectos de Andrea: una casa que se compró para remodelar y quedó lista para vender. En la clase te explica cómo se elige, cuánto cuesta arreglarla y cómo se calcula la ganancia antes de comprar.</p>
+      </div>
+      <ul class="ticks">
+        <li>Pisos, cocina, iluminación y fachada: lo que más sube el valor.</li>
+        <li>Cómo manejar contratistas y presupuesto para no pasarte.</li>
+        <li>Cómo se calcula el ARV para saber en cuánto se puede vender.</li>
+      </ul>
+      <div class="shots">
+        <figure><img src="media/fachada.jpg" alt="Fachada de una casa remodelada por Andrea Heredia" loading="lazy" width="720" height="1280"><figcaption>Fachada</figcaption></figure>
+        <figure><img src="media/sala.jpg" alt="Sala remodelada con pisos nuevos e iluminación" loading="lazy" width="576" height="1024"><figcaption>Sala</figcaption></figure>
+        <figure><img src="media/cocina.jpg" alt="Cocina remodelada con electrodomésticos nuevos" loading="lazy" width="576" height="1024"><figcaption>Cocina</figcaption></figure>
+      </div>
+      <a class="btn" href="#registro">Quiero aprender a hacerlo</a>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="como-funciona">
+  <div class="wrap">
+    <div class="head"><h2>Así funciona</h2></div>
+    <ol class="steps">
+      <li><h3>Reserva tu cupo</h3><p>Llena el formulario. Es gratis y toma menos de un minuto.</p></li>
+      <li><h3>Recibe todo por WhatsApp</h3><p>Te llegan la fecha, el enlace de Zoom, los recordatorios y tu regalo.</p></li>
+      <li><h3>Conéctate a la clase en vivo</h3><p>90 minutos con Andrea, con casas y números reales, y tiempo para tus preguntas.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="band" id="aprenderas">
+  <div class="wrap">
+    <div class="head">
+      <h2>Lo que vas a aprender en la clase</h2>
+      <p>90 minutos para entender el negocio completo antes de arriesgar un solo dólar.</p>
+    </div>
+    <ul class="learn">
+      <li>Cómo encontrar propiedades por debajo del valor del mercado.</li>
+      <li>Cómo analizar una casa y calcular la ganancia real antes de comprarla.</li>
+      <li>Cómo conseguir financiamiento con Hard Money y Private Lenders, aunque no tengas todo el dinero.</li>
+      <li>Los errores que te pueden costar miles de dólares en tu primera inversión.</li>
+    </ul>
+  </div>
+</section>
+
+<section class="band" id="casos">
+  <div class="wrap">
+    <div class="head">
+      <h2>Casas reales, números reales</h2>
+      <p>Proyectos de Andrea: lo que costó comprar, lo que costó remodelar y en cuánto se vendió.</p>
+    </div>
+    <div class="cases" id="cases"></div>
+  </div>
+</section>
+
+<section class="band soft" id="taller">
+  <div class="wrap">
+    <div class="head">
+      <h2>El taller completo: 4 semanas, 16 horas</h2>
+      <p>Al final de la clase gratis presentamos el taller virtual "De cero a tu primera inversión inmobiliaria". Esto es lo que cubre:</p>
+    </div>
+    <div class="offer">
+      <ul class="cols" id="temas"></ul>
+      <aside class="price">
+        <h3>Taller virtual</h3>
+        <div class="row"><span>Duración</span><b>4 semanas</b></div>
+        <div class="row"><span>Clases en vivo por Zoom</span><b>2 por semana</b></div>
+        <div class="row"><span>Capacitación</span><b>16 horas</b></div>
+        <div class="row"><span>Idioma</span><b>Español</b></div>
+        <p class="now">$997</p>
+        <p class="was">Precio especial de lanzamiento. Precio regular <s>$1,200</s></p>
+        <a class="btn" href="#registro">Empieza con la clase gratis</a>
+        <p class="note">Incluye: material digital, calculadora de inversiones en Excel, modelos de contratos, análisis de proyectos reales, preguntas y respuestas, grupo privado de WhatsApp y grabaciones.</p>
+      </aside>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="instructora">
+  <div class="wrap bio">
+    <div id="portrait"></div>
+    <div>
+      <h2>Quién te va a enseñar</h2>
+      <p class="big">Andrea Heredia, conocida como La Patrona del Flip.</p>
+      <p>Inversionista inmobiliaria con 16 años de experiencia en la adquisición, remodelación, venta y alquiler de propiedades en Estados Unidos.</p>
+      <p>En sus clases no vas a escuchar teoría de libro: vas a ver casas reales, números reales y los errores que ella ya cometió para que tú no los repitas.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band soft" id="para-quien">
+  <div class="wrap">
+    <div class="head"><h2>¿Esta clase es para ti?</h2></div>
+    <div class="fit">
+      <div>
+        <h3>Es para ti si…</h3>
+        <ul>
+          <li>Vives en Estados Unidos y quieres empezar en bienes raíces desde cero.</li>
+          <li>Trabajas en construcción, remodelación o mantenimiento y quieres ser dueño del negocio.</li>
+          <li>Tienes algo de capital y no sabes cómo invertirlo con seguridad.</li>
+          <li>Prefieres aprender en español, con alguien que lo hace todos los días.</li>
+        </ul>
+      </div>
+      <div class="no">
+        <h3>No es para ti si…</h3>
+        <ul>
+          <li>Buscas dinero fácil sin trabajo ni análisis.</li>
+          <li>No estás dispuesto a estudiar los números antes de comprar.</li>
+          <li>Esperas que alguien invierta por ti.</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="preguntas">
+  <div class="wrap faq">
+    <div class="head"><h2>Preguntas frecuentes</h2></div>
+    <div id="faq"></div>
+  </div>
+</section>
+
+<section class="band final">
+  <div class="wrap">
+    <h2>Tu primera inversión empieza con una clase</h2>
+    <p>Los cupos de la clase en vivo son limitados. Regístrate y únete al grupo de WhatsApp para recibir el enlace.</p>
+    <a class="btn" href="#registro">Reservar mi cupo gratis</a>
+  </div>
+</section>
+
+<section class="band" id="legal">
+  <div class="wrap legal">
+    <h3>Privacidad y términos</h3>
+    <details><summary>Política de privacidad</summary><p id="privacidad"></p></details>
+    <details><summary>Términos y aviso de resultados</summary><p id="terminos"></p></details>
+  </div>
+</section>
+
+<footer>
+  © <span id="year"></span> Heredia Fix and Flip · Andrea Heredia, La Patrona del Flip. Contenido educativo: los resultados dependen de cada persona y de cada inversión; no se garantizan ganancias.
+</footer>
+
+<div class="bar" id="bar" aria-hidden="true"><span>Clase gratis en vivo</span><a class="btn" href="#registro" tabindex="-1">Reservar cupo</a></div>
+
+<script>
+{
+/* ================= CONFIGURACIÓN =================
+   Cambie solo este bloque. Con borrador:true se ven recuadros naranjas donde falta material;
+   con borrador:false las partes vacías se ocultan solas. */
+const CONFIG = {
+  borrador: false,
+  claseISO: "",                                // fecha y hora de la masterclass con zona horaria, p. ej. "2027-01-15T20:00:00-05:00" (vacío = «por anunciar»)
+  zonaTexto: "hora del Este (Nueva York)",
+  duracionMin: 90,
+  zoomTexto: "Clase en vivo por Zoom",
+  whatsappGrupo: "",                           // enlace del grupo de WhatsApp (https://chat.whatsapp.com/...); vacío = «te escribimos por WhatsApp»
+  daribooForm: "https://dariboo.app/api/public/form/Y9U71_Jh-ybw",  // formulario del cliente 54 «Heredia Fix and Flip» en dariboo: cada registro entra a su CRM
+  endpoint: "",                                // opcional: además, URL del Apps Script de Google Sheets (registros-google-sheets.gs)
+  pixelId: "",                                 // ID del Píxel de Meta
+  regalo: "Regalo al registrarte: la calculadora de Fix & Flip en Excel",
+  correoContacto: "",                          // correo para privacidad y bajas
+  videoYoutube: "",                            // enlace de YouTube del video de 60 a 90 s
+  fotoAndrea: "",                              // URL de la foto de Andrea (vertical)
+  fotoProyecto: "media/cocina-isla.jpg",       // mientras no haya foto de Andrea: una de sus obras
+  cifras: [
+    {n: "16", t: "años invirtiendo en EE. UU."},
+    {n: "", t: "casas compradas"},
+    {n: "", t: "casas remodeladas y vendidas"},
+    {n: "", t: "propiedades en renta"}
+  ],
+  casos: [
+    // {titulo:"Casa en Reading, PA", antes:"url-foto-antes.jpg", despues:"url-foto-despues.jpg", compra:95000, remodelacion:40000, cierre:9000, venta:189000}
+  ]
+};
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money = n => "$" + Number(n).toLocaleString("en-US");
+const draft = CONFIG.borrador;
+
+/* fecha de la clase */
+const clase = new Date(CONFIG.claseISO);
+const okDate = !isNaN(clase);
+const fmtDia = new Intl.DateTimeFormat("es-US", {weekday:"long", day:"numeric", month:"long", year:"numeric", timeZone:"America/New_York"});
+const fmtHora = new Intl.DateTimeFormat("es-US", {hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
+const dia = okDate ? fmtDia.format(clase) : "Fecha por anunciar";
+$("fecha").textContent = "Próxima clase: " + dia.charAt(0).toUpperCase() + dia.slice(1);
+$("hora").textContent = okDate ? `${fmtHora.format(clase)} ${CONFIG.zonaTexto} · ${CONFIG.zoomTexto}${draft ? " · fecha de ejemplo" : ""}` : `${CONFIG.zoomTexto}. Te enviamos la fecha y la hora por WhatsApp.`;
+
+function tick(){
+  const box = $("count");
+  if (!okDate) { box.style.display = "none"; return; }
+  let s = Math.max(0, Math.floor((clase - Date.now()) / 1000));
+  if (s === 0) { box.innerHTML = '<div style="grid-column:1/-1;padding:10px">¡La clase es hoy!</div>'; return; }
+  const parts = [[Math.floor(s/86400),"días"],[Math.floor(s%86400/3600),"horas"],[Math.floor(s%3600/60),"min"],[s%60,"seg"]];
+  box.innerHTML = parts.map(([v,l]) => `<div><b>${String(v).padStart(2,"0")}</b><span>${l}</span></div>`).join("");
+}
+tick(); const timer = setInterval(tick, 1000);
+
+/* calendario de Google */
+if (okDate) {
+  const g = d => d.toISOString().replace(/[-:]/g,"").replace(/\.\d{3}/,"");
+  const fin = new Date(clase.getTime() + CONFIG.duracionMin * 60000);
+  const q = new URLSearchParams({action:"TEMPLATE", text:"Clase gratis: De cero a tu primera inversión inmobiliaria", dates:`${g(clase)}/${g(fin)}`, details:"Clase en vivo con Andrea Heredia, La Patrona del Flip. El enlace de Zoom llega por el grupo de WhatsApp."});
+  $("cal").href = "https://calendar.google.com/calendar/render?" + q;
+} else $("cal").style.display = "none";
+
+$("regalo").textContent = CONFIG.regalo;
+if (CONFIG.whatsappGrupo) {
+  $("wa").href = CONFIG.whatsappGrupo;
+  $("walink").textContent = CONFIG.whatsappGrupo;
+} else {
+  /* sin grupo todavía: confirmamos el cupo y avisamos que le escribimos */
+  $("wa").remove(); $("wa-fine").remove();
+  $("done-step").textContent = "Cupo reservado";
+  $("done-title").textContent = "¡Listo, tu cupo está reservado!";
+  $("done-text").textContent = "Te vamos a escribir por WhatsApp con la fecha, la hora, el enlace de Zoom y tu regalo. Guarda nuestro número cuando te escribamos.";
+}
+$("year").textContent = new Date().getFullYear();
+
+/* recorrido completo de la obra: botón grande para reproducir con sonido */
+const pl = $("player"), ov = $("obra-video");
+$("play").addEventListener("click", () => { pl.classList.add("on"); ov.controls = true; ov.play().catch(() => {}); });
+ov.addEventListener("play", () => { pl.classList.add("on"); track("VioVideo", true); }, {once: true});
+/* el video corto de la portada solo corre si la persona no pidió menos movimiento */
+if (matchMedia("(prefers-reduced-motion: reduce)").matches) document.querySelectorAll(".phone-v video").forEach(v => { v.removeAttribute("autoplay"); v.pause(); v.controls = true; });
+
+/* cifras */
+const cifras = CONFIG.cifras.filter(c => c.n || draft);
+if (cifras.length > 1) $("stats").innerHTML = cifras.map(c => `<div class="${c.n ? "" : "empty"}"><b>${c.n ? esc(c.n) : "—"}</b><span>${esc(c.t)}${c.n ? "" : " · pendiente"}</span></div>`).join("");
+else $("stats").remove();
+
+/* casos antes y después */
+const fig = (src, label) => src ? `<figure><img src="${esc(src)}" alt="${label}" loading="lazy"><figcaption>${label}</figcaption></figure>` : `<figure><div class="pend">Foto de ${label.toLowerCase()}</div><figcaption>${label}</figcaption></figure>`;
+let casos = CONFIG.casos;
+if (!casos.length && draft) casos = [{titulo:"Caso 1 · pendiente"},{titulo:"Caso 2 · pendiente"}];
+if (casos.length) {
+  $("cases").innerHTML = casos.map(c => {
+    const has = c.compra && c.venta;
+    const costo = (c.compra||0) + (c.remodelacion||0) + (c.cierre||0);
+    const filas = has ? `<div><span>Compra</span><b>${money(c.compra)}</b></div><div><span>Remodelación</span><b>${money(c.remodelacion||0)}</b></div><div><span>Gastos de cierre</span><b>${money(c.cierre||0)}</b></div><div><span>Venta</span><b>${money(c.venta)}</b></div><div class="gain"><span>Ganancia antes de impuestos</span><b>${money(c.venta - costo)}</b></div>`
+      : `<div><span>Compra · Remodelación · Cierre · Venta</span><b>pendiente</b></div>`;
+    return `<article class="case"><div class="ba">${fig(c.antes,"Antes")}${fig(c.despues,"Después")}</div><div class="nums"><h3>${esc(c.titulo||"")}</h3>${filas}</div></article>`;
+  }).join("");
+} else $("casos").remove();
+
+/* foto de Andrea */
+if (CONFIG.fotoAndrea) $("portrait").outerHTML = `<div class="portrait"><img src="${esc(CONFIG.fotoAndrea)}" alt="Andrea Heredia" loading="lazy"><span class="badge">16 años invirtiendo</span></div>`;
+else if (CONFIG.fotoProyecto) $("portrait").outerHTML = `<div class="portrait"><img src="${esc(CONFIG.fotoProyecto)}" alt="Cocina de una casa remodelada por Andrea Heredia" loading="lazy"><span class="badge">16 años invirtiendo</span></div>`;
+else $("portrait").outerHTML = draft ? '<div class="portrait pend">Foto vertical de Andrea en una obra o frente a una casa</div>' : "";
+
+/* listas */
+const estados = ["Pensilvania","Nueva York","Nueva Jersey","Massachusetts","Connecticut","Rhode Island","Florida","Texas","Georgia","Carolina del Norte","Maryland","Virginia","Delaware","Ohio","Illinois","California","Otro estado","Vivo fuera de EE. UU."];
+$("estado").insertAdjacentHTML("beforeend", estados.map(e => `<option>${e}</option>`).join(""));
+const temas = ["Cómo comenzar en bienes raíces desde cero","Cómo encontrar propiedades por debajo del valor de mercado","Cómo analizar una propiedad antes de comprarla","Estrategias de negociación","Cómo conseguir financiamiento","Cómo trabajar con Hard Money y Private Lenders","Cómo estructurar una compañía LLC","Cómo calcular el ARV y los gastos de cierre","Cómo preparar un presupuesto de remodelación","Cómo seleccionar y manejar contratistas","Cómo calcular las ganancias reales de una inversión","Estrategias para vender, rentar o refinanciar","Cómo evitar errores que cuestan miles de dólares"];
+$("temas").innerHTML = temas.map(t => `<li>${t}</li>`).join("");
+const faq = [
+  ["¿La clase de verdad es gratis?","Sí. La clase en vivo no tiene costo. Al final presentamos el taller completo de 4 semanas para quienes quieran seguir."],
+  ["¿Necesito buen crédito o mucho dinero para empezar?","No necesariamente. En la clase explicamos cómo funcionan el Hard Money y los Private Lenders, que prestan según el valor del proyecto y no solo según tu crédito."],
+  ["¿Necesito licencia de bienes raíces?","No. Para comprar, remodelar y vender tus propias propiedades no necesitas licencia de agente."],
+  ["¿Sirve si no vivo en Pensilvania?","Sí. El método funciona en cualquier estado; lo que cambia son los precios y los permisos locales, y te enseñamos a investigarlos."],
+  ["¿Es en español?","Sí, toda la clase y el taller son en español."],
+  ["¿Qué pasa si no puedo verla en vivo?","Regístrate igual. En el grupo de WhatsApp avisamos si habrá repetición o grabación disponible por tiempo limitado."]
+];
+$("faq").innerHTML = faq.map(([q,a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join("");
+const contacto = CONFIG.correoContacto || (draft ? "[correo de contacto pendiente]" : "nuestro WhatsApp");
+$("privacidad").textContent = `Heredia Fix and Flip recoge tu nombre, WhatsApp, correo, estado y etapa de inversión solo para enviarte la información de la clase, recordatorios y ofertas de nuestros programas educativos. No vendemos ni compartimos tus datos con terceros, salvo las herramientas que usamos para enviarte mensajes y medir nuestros anuncios (como Meta). Puedes pedir que borremos tus datos o darte de baja en cualquier momento respondiendo BAJA a nuestros mensajes o escribiendo a ${contacto}.`;
+$("terminos").textContent = "La clase y el taller son educativos. Andrea Heredia comparte su experiencia como inversionista; esto no es asesoría legal, fiscal ni financiera. Los casos mostrados son proyectos reales de Andrea y no garantizan resultados: cada inversión tiene riesgos y los resultados dependen de cada persona, del mercado y de las decisiones que tome. Al registrarte aceptas recibir comunicaciones sobre la clase y los programas, de las que puedes darte de baja cuando quieras.";
+
+/* Píxel de Meta (solo si hay ID y la página está en su propio hosting) */
+if (CONFIG.pixelId) {
+  try {
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
+    fbq("init", CONFIG.pixelId); fbq("track", "PageView");
+  } catch (err) {}
+}
+const track = (ev, custom) => { try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev); } catch (err) {} };
+
+/* formulario */
+const f = $("f");
+const rules = {
+  nombre: v => v.trim().length >= 2 || "Escribe tu nombre.",
+  tel: v => v.replace(/\D/g,"").length >= 7 || "Escribe un número de WhatsApp válido.",
+  email: v => /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(v.trim()) || "Escribe un correo válido.",
+  estado: v => !!v || "Elige tu estado.",
+  etapa: v => !!v || "Elige una opción.",
+  acepto: (v, el) => el.checked || "Marca la casilla para recibir el enlace de la clase."
+};
+function check(id){
+  const el = $(id), r = rules[id](el.value, el), ok = r === true;
+  el.setAttribute("aria-invalid", ok ? "false" : "true");
+  $("e-" + id).textContent = ok ? "" : r;
+  return ok;
+}
+Object.keys(rules).forEach(id => $(id).addEventListener(id === "acepto" ? "change" : "blur", () => check(id)));
+const qs = new URLSearchParams(location.search);
+f.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (Object.keys(rules).map(check).includes(false)) { f.querySelector("[aria-invalid=true]").focus(); return; }
+  const btn = f.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Reservando…"; $("send-err").textContent = "";
+  const data = {
+    nombre: $("nombre").value.trim(), whatsapp: $("pais").value + " " + $("tel").value.trim(), email: $("email").value.trim(),
+    estado: $("estado").value, etapa: $("etapa").value, consentimiento: "sí", clase: CONFIG.claseISO,
+    utm_source: qs.get("utm_source") || "directo", utm_campaign: qs.get("utm_campaign") || "", utm_content: qs.get("utm_content") || "",
+    enviado: new Date().toLocaleString("es-US", {timeZone:"America/New_York"})
+  };
+  /* 1) el registro entra al CRM de dariboo (cliente Heredia Fix and Flip) */
+  if (CONFIG.daribooForm) {
+    const origen = [data.utm_source, data.utm_campaign && "campaña " + data.utm_campaign, data.utm_content && "anuncio " + data.utm_content].filter(Boolean).join(" · ");
+    const message = [`Clase gratis Fix & Flip (${okDate ? dia : "fecha por anunciar"})`, `Estado: ${data.estado}`, `Etapa: ${data.etapa}`, `Acepta mensajes por WhatsApp, texto y correo: sí`, `Origen: ${origen}`, `Página: ${location.origin}${location.pathname}`].join("\n");
+    const phone = $("pais").value + " " + $("tel").value.replace(/[^\d]/g, "");
+    try {
+      const r = await fetch(CONFIG.daribooForm, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({answers:{name: data.nombre, phone, email: data.email, message}, website: $("website").value})});
+      if (!r.ok) {
+        const j = await r.json().catch(() => ({}));
+        throw new Error(j.error || "No pudimos guardar tu registro.");
+      }
+    } catch (err) {
+      btn.disabled = false; btn.textContent = "Quiero mi cupo gratis";
+      $("send-err").textContent = (err && err.message && !/fetch|network/i.test(err.message) ? err.message : "No pudimos guardar tu registro. Revisa tu conexión e inténtalo otra vez.");
+      return;
+    }
+  }
+  /* 2) copia opcional en Google Sheets */
+  if (CONFIG.endpoint) { try { await fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(data)}); } catch (err) {} }
+  track("Lead");
+  $("registro").classList.add("ok");
+  $("registro").scrollIntoView({block:"start"});
+});
+if ($("wa")) $("wa").addEventListener("click", () => track("UnioWhatsApp", true));
+
+/* barra fija en celular: aparece cuando el formulario sale de la vista */
+const bar = $("bar");
+const io = new IntersectionObserver(([en]) => { const show = !en.isIntersecting && innerWidth < 861 && !$("registro").classList.contains("ok"); bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", show ? "false" : "true"); });
+io.observe($("registro"));
+}
+</script>
+</body>
+</html>

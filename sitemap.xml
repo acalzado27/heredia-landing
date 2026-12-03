@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">
+  <url>
+    <loc>https://heredia.dariusagency.com/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+    <image:image><image:loc>https://heredia.dariusagency.com/media/og.jpg</image:loc></image:image>
+    <image:image><image:loc>https://heredia.dariusagency.com/media/fachada.jpg</image:loc></image:image>
+    <image:image><image:loc>https://heredia.dariusagency.com/media/sala.jpg</image:loc></image:image>
+    <image:image><image:loc>https://heredia.dariusagency.com/media/cocina.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://heredia.dariusagency.com/media/obra-completa.jpg</video:thumbnail_loc>
+      <video:title>Recorrido de una casa remodelada por Andrea Heredia</video:title>
+      <video:description>Recorrido completo de un proyecto de Fix and Flip de Andrea Heredia, La Patrona del Flip: fachada, sala, cocina y acabados de una casa remodelada en Estados Unidos.</video:description>
+      <video:content_loc>https://heredia.dariusagency.com/media/obra-completa.mp4</video:content_loc>
+      <video:duration>85</video:duration>
+      <video:publication_date>2026-12-03T08:00:00-05:00</video:publication_date>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://heredia.dariusagency.com/taller/</loc>
+    <lastmod>2026-12-03</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <image:image><image:loc>https://heredia.dariusagency.com/media/antes-despues.jpg</image:loc></image:image>
+    <video:video>
+      <video:thumbnail_loc>https://heredia.dariusagency.com/media/antes-despues.jpg</video:thumbnail_loc>
+      <video:title>Antes, durante y después: obras reales de Andrea Heredia</video:title>
+      <video:description>Montaje de proyectos reales de Andrea Heredia: casas en mal estado, la obra de remodelación y el resultado terminado.</video:description>
+      <video:content_loc>https://heredia.dariusagency.com/media/antes-despues.mp4</video:content_loc>
+      <video:duration>36</video:duration>
+      <video:publication_date>2026-12-03T08:00:00-05:00</video:publication_date>
+    </video:video>
+  </url>
+</urlset>

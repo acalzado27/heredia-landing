@@ -32,12 +32,12 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preload" as="image" href="../media/obra-loop.jpg">
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@500;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
 /* VOICE: directa, franca, de obra; "no vendo humo".
    IDEA: hoja de proyecto de una casa: cuadrícula de plano, cifras de obra, sello naranja.
    PICTURE: el formulario de inscripción como la hoja principal, junto al título y la cuenta regresiva.
-   COLOUR and TYPE: azul marino del logo, blanco, naranja de obra de acento; Archivo ancho en mayúsculas para títulos, Inter para texto.
+   COLOUR and TYPE: azul marino del logo, blanco, naranja de obra de acento; Poppins ancho en mayúsculas para títulos, Inter para texto.
    LAYOUT: banda azul (título + formulario + cifras), luego bandas: cómo funciona, aprenderás, casos, taller, instructora, para quién, preguntas, cierre, legal. */
 :root{color-scheme:light dark;
 --navy:#0c1a33;--org:#f26b1d;--org2:#d9570c;
@@ -47,14 +47,14 @@
 html{scroll-behavior:smooth;scroll-padding-top:16px}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
-h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
+h1,h2,h3{font-family:Poppins,Inter,sans-serif;line-height:1.05;text-wrap:balance;margin:0}
 h1{font-size:clamp(34px,5vw,52px);font-weight:800;text-transform:uppercase}
 h2{font-size:clamp(28px,3.6vw,40px);font-weight:800;text-transform:uppercase}
 h3{font-size:19px;font-weight:700}
 p{margin:0}
 .wrap{max-width:1180px;margin:0 auto}
 .band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--org);color:#fff;font:700 17px Archivo,Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:0;border-radius:10px;background:var(--org);color:#fff;font:700 17px Poppins,Inter,sans-serif;text-decoration:none;cursor:pointer;transition:background .15s}
 .btn:hover{background:var(--org2)}
 .btn.ghost{background:transparent;border:2px solid var(--line);color:var(--ink)}
 .btn:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible,a:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
@@ -79,7 +79,7 @@ p{margin:0}
 .jump{display:none;margin-top:22px}
 .stats{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:rgba(255,255,255,.15);border:1px solid rgba(255,255,255,.15);border-radius:14px;overflow:hidden;margin-top:clamp(32px,4vw,52px)}
 .stats div{background:var(--navy);padding:18px 20px}
-.stats b{display:block;font:800 clamp(30px,4vw,42px)/1 Archivo,sans-serif;color:var(--org);white-space:nowrap}
+.stats b{display:block;font:800 clamp(30px,4vw,42px)/1 Poppins,sans-serif;color:var(--org);white-space:nowrap}
 .stats span{font-size:14px;color:#c9d3e6}
 .stats .empty b{color:rgba(255,178,122,.55)}
 
@@ -91,7 +91,7 @@ p{margin:0}
 .when small{display:block;font-weight:400;color:#4a5670;font-size:13px}
 .count{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:10px 0 6px;text-align:center}
 .count div{background:#0c1a33;color:#fff;border-radius:8px;padding:6px 0}
-.count b{display:block;font:800 22px/1.1 Archivo,sans-serif}
+.count b{display:block;font:800 22px/1.1 Poppins,sans-serif}
 .count span{font-size:11px;color:#c9d3e6}
 .gift{display:flex;gap:10px;align-items:center;background:#fff1e8;color:#8a3b08;border-radius:10px;padding:10px 12px;font-size:14px;font-weight:600;margin-top:12px}
 .gift svg{flex:none}
@@ -120,7 +120,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
 .head p{color:var(--mute);font-size:18px;margin-top:12px}
 .steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0;counter-reset:s}
 .steps li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px;counter-increment:s}
-.steps li::before{content:counter(s);display:grid;place-content:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px Archivo,sans-serif;margin-bottom:12px}
+.steps li::before{content:counter(s);display:grid;place-content:center;width:40px;height:40px;border-radius:50%;background:var(--navy);color:#fff;font:800 18px Poppins,sans-serif;margin-bottom:12px}
 :root[data-theme=dark] .steps li::before{background:var(--org)}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{background:var(--org)}}
 .steps p{color:var(--mute);margin-top:6px}
@@ -146,16 +146,16 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
 .price{background:var(--navy);color:#fff;border-radius:16px;padding:28px}
 .price .row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-bottom:1px solid rgba(255,255,255,.15);font-size:15px}
 .price .row b{white-space:nowrap}
-.now{font:800 clamp(44px,6vw,60px)/1 Archivo,sans-serif;margin:18px 0 4px;white-space:nowrap}
+.now{font:800 clamp(44px,6vw,60px)/1 Poppins,sans-serif;margin:18px 0 4px;white-space:nowrap}
 .was{color:#c9d3e6;font-size:15px}.was s{white-space:nowrap}
 .price .btn{width:100%;margin-top:20px}
 .price .note{font-size:13px;color:#c9d3e6;margin-top:10px;text-align:center}
 .bio{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
 .portrait{aspect-ratio:4/5;max-width:360px;width:100%;border-radius:20px;overflow:hidden;position:relative;background:var(--navy)}
 .portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .badge{position:absolute;left:14px;bottom:14px;background:var(--org);color:#fff;border-radius:12px;padding:8px 14px;font:800 15px Archivo,sans-serif}
+.portrait .badge{position:absolute;left:14px;bottom:14px;background:var(--org);color:#fff;border-radius:12px;padding:8px 14px;font:800 15px Poppins,sans-serif}
 .portrait.pend{background:var(--soft)}
-.bio p+p{margin-top:14px}.bio .big{font-size:22px;font-weight:600;font-family:Archivo,sans-serif;line-height:1.3;margin-top:16px}
+.bio p+p{margin-top:14px}.bio .big{font-size:22px;font-weight:600;font-family:Poppins,sans-serif;line-height:1.3;margin-top:16px}
 .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fit>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
 .fit ul{margin:12px 0 0;padding-left:20px}.fit li{margin:6px 0}
@@ -163,7 +163,7 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
 details{border-bottom:1px solid var(--line)}
 summary{cursor:pointer;list-style:none;padding:18px 36px 18px 0;font-weight:600;font-size:17px;position:relative;min-height:44px}
 summary::-webkit-details-marker{display:none}
-summary::after{content:"+";position:absolute;right:6px;top:12px;font:700 26px Archivo,sans-serif;color:var(--org)}
+summary::after{content:"+";position:absolute;right:6px;top:12px;font:700 26px Poppins,sans-serif;color:var(--org)}
 details[open] summary::after{content:"–"}
 details p{padding:0 0 18px;color:var(--mute);max-width:62em}
 .faq{max-width:860px}
@@ -189,7 +189,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .obra{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(24px,4vw,56px);align-items:center}
 .player{position:relative;max-width:380px;width:100%;margin:0 auto;aspect-ratio:9/16;border-radius:24px;overflow:hidden;background:#000;box-shadow:0 24px 60px rgba(12,26,51,.28)}
 .player video{width:100%;height:100%;object-fit:cover;display:block}
-.player .play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(12,26,51,0) 40%,rgba(12,26,51,.75));color:#fff;font:700 16px Archivo,Inter,sans-serif;cursor:pointer}
+.player .play{position:absolute;inset:0;display:grid;place-content:center;justify-items:center;gap:12px;border:0;background:linear-gradient(180deg,rgba(12,26,51,0) 40%,rgba(12,26,51,.75));color:#fff;font:700 16px Poppins,Inter,sans-serif;cursor:pointer}
 .player .play span{display:grid;place-content:center;width:76px;height:76px;border-radius:50%;background:var(--org);box-shadow:0 10px 30px rgba(242,107,29,.45);transition:transform .15s}
 .player .play:hover span{transform:scale(1.06)}
 .player.on .play{display:none}
@@ -216,7 +216,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .brand{display:flex;align-items:center;gap:14px;color:#fff;text-decoration:none;flex:none}
 .brand .logo{padding:6px 12px}.brand .logo img{height:44px}
 .brand .who{line-height:1.25;border-left:1px solid rgba(255,255,255,.2);padding-left:14px}
-.brand .who b{display:block;font:700 16px Archivo,Inter,sans-serif;letter-spacing:.01em}
+.brand .who b{display:block;font:700 16px Poppins,Inter,sans-serif;letter-spacing:.01em}
 .brand .who span{font-size:13px;color:#c9d3e6}
 .menu{display:flex;align-items:center;gap:clamp(14px,2vw,28px)}
 .menu .l{color:#c9d3e6;text-decoration:none;font-size:15px;font-weight:500;white-space:nowrap}
@@ -225,12 +225,46 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .menu .btn.line{background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff}
 .menu .btn.line:hover{border-color:var(--org);background:rgba(242,107,29,.12)}
 .menu .btn.line b{color:#ffb27a;font-weight:700}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(242,107,29,.14);border:1px solid rgba(242,107,29,.45);color:#ffb27a;border-radius:999px;padding:6px 14px;font:700 13px/1.3 Archivo,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;background:rgba(242,107,29,.14);border:1px solid rgba(242,107,29,.45);color:#ffb27a;border-radius:999px;padding:6px 14px;font:700 13px/1.3 Poppins,Inter,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:18px}
 .eyebrow::before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--org);animation:latido 2s infinite}
 @keyframes latido{0%{box-shadow:0 0 0 0 rgba(242,107,29,.7)}70%{box-shadow:0 0 0 9px rgba(242,107,29,0)}100%{box-shadow:0 0 0 0 rgba(242,107,29,0)}}
 @media (prefers-reduced-motion:reduce){.eyebrow::before{animation:none}}
 @media(max-width:1080px){.menu .l{display:none}}
 @media(max-width:600px){.brand .who{display:none}.brand .logo img{height:38px}.menu .btn.line{display:none}.menu .btn{min-height:42px;padding:0 14px;font-size:14px}.eyebrow{font-size:12px;letter-spacing:.04em}}
+
+/* portada nueva (3-dic): cabecera fija y título centrado sobre las obras */
+html{scroll-padding-top:86px}
+.nav{position:fixed;top:0;left:0;right:0;z-index:20;transition:background .2s,border-color .2s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(7,14,28,.92);backdrop-filter:blur(10px);border-bottom-color:rgba(255,255,255,.1)}
+.nav-in{display:flex;align-items:center;justify-content:space-between;gap:20px;height:76px;padding:0 max(4vw,18px);max-width:1260px}
+.nav .logo{padding:5px 11px;border-radius:10px}.nav .logo img{height:40px}
+.nav .menu{gap:clamp(16px,2.2vw,30px)}
+.nav .menu .l{color:#d4dbe6;font:500 15px Poppins,Inter,sans-serif}
+.nav .menu .l:hover{color:#ffb27a}
+.nav .menu .sep{width:1px;height:28px;background:rgba(255,255,255,.2)}
+.nav .menu .btn{min-height:42px;padding:0 18px;font-size:14.5px}
+.portada{position:relative;min-height:min(78vh,720px);display:grid;place-items:center;text-align:center;overflow:hidden;padding:130px max(5vw,18px) 80px;background:#070e1c;color:#fff}
+.portada video,.portada .poster{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.portada::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(7,14,28,.74) 0%,rgba(7,14,28,.55) 45%,var(--navy) 100%)}
+.portada .in{position:relative;z-index:1;max-width:980px}
+.kick{display:inline-flex;align-items:center;gap:12px;font:600 12.5px Poppins,sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#ffb27a}
+.kick::before{content:"";width:22px;height:2px;background:var(--org)}
+.portada .kick::after{content:"";width:22px;height:2px;background:var(--org)}
+.portada h1{font-size:clamp(38px,6.4vw,84px);letter-spacing:-.015em;line-height:.98;margin:18px 0;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.portada h1 span{color:var(--org)}
+.portada p{font-size:clamp(17px,1.6vw,20px);color:#dfe5ee;max-width:38em;margin:0 auto}
+.portada .acts{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:30px}
+.portada .acts .txt{color:#fff;font:600 16px Poppins,sans-serif;text-decoration:none;border-bottom:1.5px solid rgba(255,255,255,.4);padding-bottom:2px}
+.portada .acts .txt:hover{border-color:var(--org);color:#ffb27a}
+.portada .who{max-width:none;font-size:14px;color:#c6cfdc;margin-top:26px;line-height:1.6}
+.portada .who b{color:#fff}
+.hero.reg{border-top:0;padding-top:clamp(36px,5vw,72px)}
+.reg .kick{margin-bottom:14px}
+.reg-t{font-size:clamp(28px,3.4vw,40px);text-transform:none;letter-spacing:-.01em;line-height:1.12}
+.reg-l li{border-bottom-color:rgba(255,255,255,.14);color:#e3e8f0}
+@media(max-width:1080px){.nav .menu .l,.nav .menu .sep{display:none}}
+@media(max-width:860px){.reg .grid>.sheet{order:-1}.reg .jump{display:none}}
+@media(max-width:600px){.nav-in{height:66px}.nav .logo img{height:34px}.portada{min-height:0;padding:110px 18px 56px}.portada .kick{font-size:11.5px;letter-spacing:.12em}.portada .kick::before,.portada .kick::after{width:14px}}
 </style>
 <script type="application/ld+json">
 {
@@ -389,29 +423,48 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 </head>
 <body>
 
-<header class="band hero" id="inicio">
-  <div class="wrap">
-    <div class="top">
-      <a class="brand" href="../" aria-label="Heredia Fix and Flip, inicio">
-        <span class="logo"><img src="../media/logo.png" width="440" height="299" alt="Heredia Fix and Flip"></span>
-        <span class="who"><b>Andrea Heredia</b><span>La Patrona del Flip · 16 años invirtiendo</span></span>
-      </a>
-      <nav class="menu" aria-label="Secciones">
-        <a class="l" href="#como-funciona">Cómo funciona</a>
-        <a class="l" href="#aprenderas">Qué aprenderás</a>
-        <a class="l" href="#instructora">Quién enseña</a>
-        <a class="l" href="#preguntas">Preguntas</a>
-        <a class="btn line" href="../#curso">Taller completo <b>$997</b></a>
-        <a class="btn" href="#registro">Reservar cupo</a>
-      </nav>
+<header class="nav" id="nav">
+  <div class="wrap nav-in">
+    <a class="logo" href="../" aria-label="Heredia Fix and Flip, inicio"><img src="../media/logo.png" width="440" height="299" alt="Heredia Fix and Flip"></a>
+    <nav class="menu" aria-label="Secciones">
+      <a class="l" href="#como-funciona">Cómo funciona</a>
+      <a class="l" href="#aprenderas">Qué aprenderás</a>
+      <a class="l" href="#instructora">Quién enseña</a>
+      <a class="l" href="#preguntas">Preguntas</a>
+      <a class="l" href="../#curso">Taller completo</a>
+      <span class="sep" aria-hidden="true"></span>
+      <a class="btn" href="#registro">Reservar cupo</a>
+    </nav>
+  </div>
+</header>
+
+<section class="portada" id="inicio">
+  <img class="poster" src="../media/hero-muro.jpg" alt="" aria-hidden="true">
+  <video id="hero-v" muted loop playsinline preload="none" poster="../media/hero-muro.jpg" aria-hidden="true" data-pc="../media/hero-muro.mp4" data-cel="../media/antes-despues.mp4"></video>
+  <div class="in">
+    <span class="kick">Clase gratis · En vivo por Zoom</span>
+    <h1>Clase gratis de <span>Fix and Flip</span> en español</h1>
+    <p>De cero a tu primera inversión inmobiliaria en Estados Unidos: cómo se compra una casa dañada, se remodela y se vende con ganancia, con estrategias reales.</p>
+    <div class="acts">
+      <a class="btn" href="#registro">Reservar mi cupo gratis</a>
+      <a class="txt" href="#obra">Ver una obra real <span aria-hidden="true">→</span></a>
     </div>
+    <p class="who">Con <b>Andrea Heredia</b>, La Patrona del Flip · 16 años invirtiendo · Sin necesidad de licencia</p>
+  </div>
+</section>
+
+<section class="band hero reg" id="reserva">
+  <div class="wrap">
     <div class="grid">
       <div>
-        <span class="eyebrow">Clase gratis · En vivo por Zoom · En español</span>
-        <h1>De cero a tu primera inversión inmobiliaria en Estados Unidos</h1>
-        <p class="lead">Clase gratis de Fix and Flip, en vivo por Zoom y en español. Aprende cómo se compra una casa dañada en Estados Unidos, se remodela y se vende con ganancia, con estrategias reales.</p>
-        <ul class="facts"><li>100% en español</li><li>En vivo por Zoom</li><li>16 años de experiencia</li><li>Sin necesidad de licencia</li></ul>
-        <a class="btn jump" href="#registro">Reservar mi cupo gratis</a>
+        <span class="kick">Lo que vas a ver en la clase</span>
+        <h2 class="reg-t">Cómo se hace un flip de verdad, paso a paso</h2>
+        <ul class="ticks reg-l">
+          <li>Dónde encontrar casas por debajo del valor del mercado</li>
+          <li>Cómo conseguir el dinero sin usar todo tu ahorro</li>
+          <li>Qué arreglar y qué no en la remodelación</li>
+          <li>Cómo vender con ganancia y en cuánto tiempo</li>
+        </ul>
         <div class="reel">
           <div class="phone-v">
             <video src="../media/obra-loop.mp4" poster="../media/obra-loop.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Recorrido de una casa remodelada por Andrea Heredia"></video>
@@ -475,7 +528,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
     </div>
     <div class="stats" id="stats"></div>
   </div>
-</header>
+</section>
 
 <section class="band" id="obra">
   <div class="wrap obra">
@@ -682,6 +735,11 @@ const CONFIG = {
 };
 
 const $ = id => document.getElementById(id);
+/* cabecera sólida al bajar + video de obras en la portada */
+const nav = $("nav"), navUpd = () => nav.classList.toggle("solid", scrollY > 40);
+addEventListener("scroll", navUpd, {passive: true}); addEventListener("load", navUpd); navUpd();
+const hv = $("hero-v");
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) { hv.src = innerWidth < 700 ? hv.dataset.cel : hv.dataset.pc; hv.play().catch(() => {}); }
 const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const money = n => "$" + Number(n).toLocaleString("en-US");
 const draft = CONFIG.borrador;

@@ -1,7 +1,7 @@
 /* Ventana de salida (Heredia Fix and Flip)
-   Sale una sola vez cada 3 días cuando la persona se va sin registrarse:
+   Sale una sola vez cada 3 días, nunca antes de 2 minutos y medio en la página, cuando la persona se va sin registrarse:
    - PC: el ratón sale por arriba de la ventana (hacia las pestañas o la X).
-   - Celular: sube rápido después de haber bajado, o lleva 50 s en la página sin llenar nada.
+   - Celular: sube rápido después de haber bajado, o lleva 3 minutos en la página sin llenar nada.
    Nunca sale si ya se registró, si está llenando el formulario o si el formulario está en pantalla.
    Uso: <script src="salida.js" data-modo="curso|clase" data-form="URL de dariboo" data-wa="14847940719" defer></script> */
 (function () {
@@ -12,7 +12,7 @@
   var WA = (me && me.dataset.wa) || "14847940719";
   var CLASE = (me && me.dataset.clase) || "clase-gratis/";
   var DESCARGA = (me && me.dataset.descarga) || "";
-  var DIAS = 3, ARMAR_MS = 10000, CEL_MS = 50000;
+  var DIAS = 3, ARMAR_MS = 150000, CEL_MS = 180000;  /* 14-dic: antes 10 s y 50 s; molestaba al entrar */
   var KEY = "hff_salida", OK = "hff_ok";
 
   var T = modo === "curso" ? {
@@ -122,7 +122,7 @@
     document.body.appendChild(raiz);
     requestAnimationFrame(function () { raiz.classList.add("on"); });
     var q = function (s) { return raiz.querySelector(s); };
-    q("#hs-n").focus({ preventScroll: true });
+    if (matchMedia("(pointer: fine)").matches) q("#hs-n").focus({ preventScroll: true });  /* en celular no abre el teclado solo */
     raiz.addEventListener("click", function (e) { if (e.target === raiz || e.target.closest(".hs-x") || e.target.closest(".hs-no")) cerrar(); });
     document.addEventListener("keydown", teclas);
     q("form").addEventListener("submit", enviar);

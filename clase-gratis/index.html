@@ -210,6 +210,32 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 @media(max-width:600px){.reel{flex-direction:column;align-items:flex-start}.phone-v{width:min(200px,56vw)}.shots{gap:8px}}
 @media(max-width:860px){.grid,.offer,.bio{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.jump{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fit{grid-template-columns:minmax(0,1fr)}.logo img{height:42px}.lead{font-size:17px}}
+
+/* menú en celular (14-dic) */
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(7,14,28,.35);color:#fff;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.burger:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
+.drawer{position:absolute;left:0;right:0;top:100%;background:rgba(7,14,28,.97);border-bottom:1px solid rgba(255,255,255,.12);padding:6px max(4vw,18px) 16px;display:none;max-height:calc(100vh - 70px);overflow:auto}
+.drawer.open{display:block}
+.drawer a{display:block;color:#fff;text-decoration:none;font:600 17px Poppins,Inter,sans-serif;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer a:last-child{border-bottom:0}
+.drawer a.hi{color:#ffb27a}
+.nav.abierto{background:rgba(7,14,28,.97)!important}
+@media(max-width:1080px){.burger{display:inline-flex}}
+
+/* ¿Te perdiste la clase? (14-dic) */
+#grabacion{scroll-margin-top:80px}
+#grabacion[hidden],#grab-top[hidden],#menu-grab[hidden],.grab [hidden]{display:none!important}
+.grab{max-width:640px;margin:0 auto;text-align:center}
+.grab h2{margin-bottom:8px}
+.grab .lead2{color:var(--mute);margin:0 auto 18px;max-width:34em}
+.grab .open{width:100%;max-width:520px;min-height:58px;font-size:17px;line-height:1.25;padding:10px 20px;white-space:normal}
+.grab .sheet{text-align:left;margin-top:18px}
+.grab form[hidden],.grab .gdone[hidden]{display:none}
+.grab .gdone{text-align:center;padding:8px 4px}
+.grab .gdone h3{font-size:22px;margin-bottom:6px}
+.grab .gdone .btn{margin-top:14px}
+.price p.now.now-t{font:800 22px/1.25 Poppins,Inter,sans-serif;margin:18px 0 6px;white-space:normal}
+.steps .when-step{display:block;margin-top:8px;font-weight:700;color:var(--ink,#0b1322)}
 /* cabecera nueva: barra con marca, menú y botones */
 .hero{border-top:4px solid var(--org);padding-top:clamp(14px,1.6vw,22px)}
 .top{align-items:center;padding-bottom:16px;border-bottom:1px solid rgba(255,255,255,.12);margin-bottom:clamp(30px,4.2vw,58px);flex-wrap:nowrap}
@@ -416,7 +442,7 @@ html{scroll-padding-top:86px}
      "name": "¿Qué pasa si no puedo verla en vivo?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Regístrate igual. En el grupo de WhatsApp avisamos si habrá repetición o grabación disponible por tiempo limitado."
+      "text": "Regístrate igual. Después de la clase aparece en esta página el botón «¿Te perdiste la clase?»: llenas un formulario corto y te enviamos la grabación."
      }
     }
    ]
@@ -438,9 +464,29 @@ html{scroll-padding-top:86px}
       <a class="l" href="../#curso">Taller completo</a>
       <span class="sep" aria-hidden="true"></span>
       <a class="btn" href="#registro">Reservar cupo</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-cel"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
+  <div class="drawer" id="menu-cel">
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#aprenderas">Qué aprenderás</a>
+    <a href="#instructora">Quién enseña</a>
+    <a href="#preguntas">Preguntas</a>
+    <a href="../#curso">Taller completo</a>
+    <a class="hi" id="menu-grab" href="#grabacion" hidden>¿Te perdiste la clase?</a>
+    <a class="hi" href="#registro">Reservar mi cupo gratis</a>
+  </div>
 </header>
+<script>
+/* menú en celular: abre y cierra la lista de secciones */
+(function(){
+  var b = document.getElementById("burger"), d = document.getElementById("menu-cel"), n = document.getElementById("nav");
+  function set(o){ d.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); b.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú"); n.classList.toggle("abierto", o); }
+  b.addEventListener("click", function(){ set(!d.classList.contains("open")); });
+  d.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ set(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false); });
+})();
+</script>
 
 <section class="portada" id="inicio">
   <img class="poster" src="../media/hero-muro.jpg" alt="" aria-hidden="true">
@@ -450,10 +496,44 @@ html{scroll-padding-top:86px}
     <h1>Clase gratis de <span>Fix and Flip</span> en español</h1>
     <p>De cero a tu primera inversión inmobiliaria en Estados Unidos: cómo se compra una casa dañada, se remodela y se vende con ganancia, con estrategias reales.</p>
     <div class="acts">
-      <a class="btn" href="#registro">Reservar mi cupo gratis</a>
+      <a class="btn" id="grab-top" href="#grabacion" hidden>¿Te perdiste la clase? Recibe la grabación</a>
+      <a class="btn" id="reg-top" href="#registro">Reservar mi cupo gratis</a>
       <a class="txt" href="#obra">Ver una obra real <span aria-hidden="true">→</span></a>
     </div>
     <p class="who">Con <b>Andrea Heredia</b>, La Patrona del Flip · 16 años invirtiendo · Sin necesidad de licencia</p>
+  </div>
+</section>
+
+<section class="band soft" id="grabacion" hidden>
+  <div class="wrap grab">
+    <h2>¿Te perdiste la clase?</h2>
+    <p class="lead2">No pasa nada. Déjanos tu nombre y tu WhatsApp y te enviamos la grabación completa de la clase gratuita.</p>
+    <button class="btn open" type="button" id="grab-open" aria-expanded="false" aria-controls="grab-sheet">¿Te perdiste la clase? Llena este formulario para recibir la grabación</button>
+    <div class="sheet" id="grab-sheet" hidden>
+      <form id="gf" novalidate>
+        <label for="g-nombre">Nombre</label>
+        <input id="g-nombre" name="nombre" autocomplete="name" required>
+        <div class="err" id="e-g-nombre"></div>
+        <label for="g-tel">WhatsApp</label>
+        <div class="phone">
+          <select id="g-pais" name="pais" aria-label="Código de país">
+            <option value="+1">🇺🇸 +1</option><option value="+1">🇵🇷 +1</option><option value="+1">🇩🇴 +1</option><option value="+52">🇲🇽 +52</option><option value="+57">🇨🇴 +57</option><option value="+503">🇸🇻 +503</option><option value="+502">🇬🇹 +502</option><option value="+504">🇭🇳 +504</option>
+          </select>
+          <input id="g-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel-national" placeholder="(484) 000-0000" required>
+        </div>
+        <div class="err" id="e-g-tel"></div>
+        <label class="ok-box"><input type="checkbox" id="g-acepto" required> <span>Acepto recibir mensajes por WhatsApp, texto y correo de Heredia Fix and Flip sobre la clase y el taller. Puedo darme de baja cuando quiera respondiendo BAJA. Ver <a href="#legal">privacidad y términos</a>.</span></label>
+        <div class="err" id="e-g-acepto"></div>
+        <div class="hp" aria-hidden="true"><label for="g-website">No llenar</label><input id="g-website" name="website" tabindex="-1" autocomplete="off"></div>
+        <button class="btn" type="submit">Quiero la grabación</button>
+        <p class="send-err" id="g-send-err" role="alert"></p>
+      </form>
+      <div class="gdone" id="g-done" role="status" aria-live="polite" hidden>
+        <h3 id="g-done-t">¡Listo!</h3>
+        <p id="g-done-p">La administración te envía la grabación por WhatsApp en las próximas horas.</p>
+        <a class="btn" id="g-ver" href="#" target="_blank" rel="noopener" hidden>Ver la grabación ahora</a>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -570,8 +650,8 @@ html{scroll-padding-top:86px}
     <div class="head"><h2>Así funciona</h2></div>
     <ol class="steps">
       <li><h3>Reserva tu cupo</h3><p>Llena el formulario. Es gratis y toma menos de un minuto.</p></li>
-      <li><h3>Recibe todo por WhatsApp</h3><p>Te llegan la fecha, el enlace de Zoom y los recordatorios. La calculadora la descargas al instante.</p></li>
-      <li><h3>Conéctate a la clase en vivo</h3><p>90 minutos con Andrea, con casas y números reales, y tiempo para tus preguntas.</p></li>
+      <li><h3>La administración te contacta</h3><p>La administración se pondrá en contacto contigo en menos de 24 horas para darte los siguientes pasos y el enlace de Zoom. La calculadora la descargas al instante.</p></li>
+      <li><h3>Clase gratuita en vivo</h3><p>90 minutos por Zoom con casas y números reales, y tiempo para tus preguntas.<span class="when-step" id="paso3"></span></p></li>
     </ol>
   </div>
 </section>
@@ -629,8 +709,8 @@ html{scroll-padding-top:86px}
         <div class="row"><span>Clases en vivo por Zoom</span><b>2 por semana</b></div>
         <div class="row"><span>Capacitación</span><b>16 horas</b></div>
         <div class="row"><span>Idioma</span><b>Español</b></div>
-        <p class="now">$997</p>
-        <p class="was">Precio especial de lanzamiento. Precio regular <s>$1,200</s></p>
+        <p class="now now-t">La inversión se anuncia en la clase gratuita</p>
+        <p class="was">Con facilidades de pago: Zelle, transferencia o en cuotas con Affirm.</p>
         <a class="btn" href="../#curso">Ver el taller e inscribirme</a>
         <a class="alt" href="#registro">O empieza con la clase gratis</a>
         <p class="note">Incluye: material digital, calculadora de inversiones en Excel, modelos de contratos, análisis de proyectos reales, preguntas y respuestas, grupo privado de WhatsApp y grabaciones.</p>
@@ -685,7 +765,7 @@ html{scroll-padding-top:86px}
       <details><summary>¿Necesito licencia de bienes raíces?</summary><p>No. Para comprar, remodelar y vender tus propias propiedades no necesitas licencia de agente.</p></details>
       <details><summary>¿Sirve si no vivo en Pensilvania?</summary><p>Sí. El método funciona en cualquier estado; lo que cambia son los precios y los permisos locales, y te enseñamos a investigarlos.</p></details>
       <details><summary>¿Es en español?</summary><p>Sí, toda la clase y el taller son en español.</p></details>
-      <details><summary>¿Qué pasa si no puedo verla en vivo?</summary><p>Regístrate igual. En el grupo de WhatsApp avisamos si habrá repetición o grabación disponible por tiempo limitado.</p></details>
+      <details><summary>¿Qué pasa si no puedo verla en vivo?</summary><p>Regístrate igual. Después de la clase aparece en esta página el botón «¿Te perdiste la clase?»: llenas un formulario corto y te enviamos la grabación.</p></details>
     </div>
   </div>
 </section>
@@ -719,9 +799,11 @@ html{scroll-padding-top:86px}
    con borrador:false las partes vacías se ocultan solas. */
 const CONFIG = {
   borrador: false,
-  claseISO: "",                                // fecha y hora de la masterclass con zona horaria, p. ej. "2027-01-15T20:00:00-05:00" (vacío = «por anunciar»)
+  claseISO: "2026-12-22T20:00:00-05:00",      // fecha y hora de la masterclass con zona horaria, p. ej. "2027-01-15T20:00:00-05:00" (vacío = «por anunciar»)
   zonaTexto: "hora del Este (Nueva York)",
   duracionMin: 90,
+  grabacionUrl: "",                            // enlace de la grabación (YouTube oculto, Drive o Zoom); vacío = la administración la manda por WhatsApp
+  grabacionDesdeMin: 120,                      // minutos después del inicio en que aparece «¿Te perdiste la clase?» (pruebas: ?grabacion=1)
   zoomTexto: "Clase en vivo por Zoom",
   whatsappGrupo: "",                           // enlace del grupo de WhatsApp (https://chat.whatsapp.com/...); vacío = «te escribimos por WhatsApp»
   daribooForm: "https://dariboo.app/api/public/form/Y9U71_Jh-ybw",  // formulario del cliente 54 «Heredia Fix and Flip» en dariboo: cada registro entra a su CRM
@@ -760,11 +842,21 @@ const fmtDia = new Intl.DateTimeFormat("es-US", {weekday:"long", day:"numeric", 
 const fmtHora = new Intl.DateTimeFormat("es-US", {hour:"numeric", minute:"2-digit", timeZone:"America/New_York"});
 const dia = okDate ? fmtDia.format(clase) : "Fecha por anunciar";
 $("fecha").textContent = "Próxima clase: " + dia.charAt(0).toUpperCase() + dia.slice(1);
+/* después de la clase: aparece «¿Te perdiste la clase?» y el registro queda para la próxima */
+const qs = new URLSearchParams(location.search);
+const despues = (okDate && Date.now() > clase.getTime() + CONFIG.grabacionDesdeMin * 60000) || qs.get("grabacion") === "1";
+if (okDate) $("paso3").textContent = (dia.charAt(0).toUpperCase() + dia.slice(1)).replace(/ de \d{4}$/, "") + ", " + fmtHora.format(clase) + " (hora del Este).";
+if (despues) {
+  ["grabacion","grab-top","menu-grab"].forEach(id => $(id).hidden = false);
+  $("reg-top").className = "txt"; $("reg-top").innerHTML = 'Reservar cupo para la próxima clase <span aria-hidden="true">→</span>';
+  $("paso3").textContent = "";
+}
 $("hora").textContent = okDate ? `${fmtHora.format(clase)} ${CONFIG.zonaTexto} · ${CONFIG.zoomTexto}${draft ? " · fecha de ejemplo" : ""}` : `${CONFIG.zoomTexto}. Te enviamos la fecha y la hora por WhatsApp.`;
+if (despues) { $("fecha").textContent = "Próxima clase: fecha por anunciar"; $("hora").textContent = CONFIG.zoomTexto + ". Te avisamos la fecha por WhatsApp."; }
 
 function tick(){
   const box = $("count");
-  if (!okDate) { box.style.display = "none"; return; }
+  if (!okDate || despues) { box.style.display = "none"; return; }
   let s = Math.max(0, Math.floor((clase - Date.now()) / 1000));
   if (s === 0) { box.innerHTML = '<div style="grid-column:1/-1;padding:10px">¡La clase es hoy!</div>'; return; }
   const parts = [[Math.floor(s/86400),"días"],[Math.floor(s%86400/3600),"horas"],[Math.floor(s%3600/60),"min"],[s%60,"seg"]];
@@ -779,6 +871,7 @@ if (okDate) {
   const q = new URLSearchParams({action:"TEMPLATE", text:"Clase gratis: De cero a tu primera inversión inmobiliaria", dates:`${g(clase)}/${g(fin)}`, details:"Clase en vivo con Andrea Heredia, La Patrona del Flip. El enlace de Zoom llega por el grupo de WhatsApp."});
   $("cal").href = "https://calendar.google.com/calendar/render?" + q;
 } else $("cal").style.display = "none";
+if (despues) $("cal").style.display = "none";
 
 $("regalo").textContent = CONFIG.regalo;
 if (CONFIG.whatsappGrupo) {
@@ -789,7 +882,7 @@ if (CONFIG.whatsappGrupo) {
   $("wa").remove(); $("wa-fine").remove();
   $("done-step").textContent = "Cupo reservado";
   $("done-title").textContent = "¡Listo, tu cupo está reservado!";
-  $("done-text").textContent = "Te vamos a escribir por WhatsApp con la fecha, la hora y el enlace de Zoom. Guarda nuestro número cuando te escribamos.";
+  $("done-text").textContent = "La administración se pondrá en contacto contigo por WhatsApp en menos de 24 horas con los siguientes pasos y el enlace de Zoom. Guarda nuestro número cuando te escribamos.";
 }
 $("year").textContent = new Date().getFullYear();
 
@@ -857,7 +950,6 @@ function check(id){
   return ok;
 }
 Object.keys(rules).forEach(id => $(id).addEventListener(id === "acepto" ? "change" : "blur", () => check(id)));
-const qs = new URLSearchParams(location.search);
 f.addEventListener("submit", async e => {
   e.preventDefault();
   if (Object.keys(rules).map(check).includes(false)) { f.querySelector("[aria-invalid=true]").focus(); return; }
@@ -894,8 +986,43 @@ f.addEventListener("submit", async e => {
 if ($("wa")) $("wa").addEventListener("click", () => track("UnioWhatsApp", true));
 $("descarga").addEventListener("click", () => track("DescargaCalculadora", true));
 
+/* formulario de la grabación */
+const gOpen = $("grab-open"), gSheet = $("grab-sheet"), gf = $("gf");
+gOpen.addEventListener("click", () => { gSheet.hidden = false; gOpen.setAttribute("aria-expanded", "true"); gOpen.hidden = true; $("g-nombre").focus(); });
+["grab-top","menu-grab"].forEach(id => $(id).addEventListener("click", () => { if (!gSheet.hidden) return; gSheet.hidden = false; gOpen.setAttribute("aria-expanded", "true"); gOpen.hidden = true; }));
+const gRules = {
+  "g-nombre": v => v.trim().length >= 2 || "Escribe tu nombre.",
+  "g-tel": v => v.replace(/\D/g,"").length >= 7 || "Escribe un número de WhatsApp válido.",
+  "g-acepto": (v, el) => el.checked || "Marca la casilla para recibir la grabación."
+};
+function gCheck(id){ const el = $(id), r = gRules[id](el.value, el), ok = r === true; el.setAttribute("aria-invalid", ok ? "false" : "true"); $("e-" + id).textContent = ok ? "" : r; return ok; }
+Object.keys(gRules).forEach(id => $(id).addEventListener(id === "g-acepto" ? "change" : "blur", () => gCheck(id)));
+gf.addEventListener("submit", async e => {
+  e.preventDefault();
+  if (Object.keys(gRules).map(gCheck).includes(false)) { gf.querySelector("[aria-invalid=true]").focus(); return; }
+  const btn = gf.querySelector("button[type=submit]"); btn.disabled = true; btn.textContent = "Enviando…"; $("g-send-err").textContent = "";
+  const nombre = $("g-nombre").value.trim(), phone = $("g-pais").value + " " + $("g-tel").value.replace(/[^\d]/g, "");
+  const origen = [qs.get("utm_source") || "directo", qs.get("utm_campaign") && "campaña " + qs.get("utm_campaign"), qs.get("utm_content") && "anuncio " + qs.get("utm_content")].filter(Boolean).join(" · ");
+  const message = [`GRABACIÓN – pidió la grabación de la clase gratis (${okDate ? dia : "clase gratis"})`, "Acepta mensajes por WhatsApp, texto y correo: sí", `Origen: ${origen}`, `Página: ${location.origin}${location.pathname}`].join("\n");
+  try {
+    const r = await fetch(CONFIG.daribooForm, {method:"POST", headers:{"Content-Type":"application/json"}, body: JSON.stringify({answers:{name: nombre, phone, message}, website: $("g-website").value})});
+    if (!r.ok) { const j = await r.json().catch(() => ({})); throw new Error(j.error || "No pudimos guardar tu pedido."); }
+  } catch (err) {
+    btn.disabled = false; btn.textContent = "Quiero la grabación";
+    $("g-send-err").textContent = (err && err.message && !/fetch|network/i.test(err.message) ? err.message : "No pudimos enviar tu pedido. Revisa tu conexión e inténtalo otra vez.");
+    return;
+  }
+  track("PidioGrabacion", true);
+  const primer = nombre.split(/\s+/)[0];
+  gf.hidden = true; $("g-done").hidden = false;
+  $("g-done-t").textContent = `¡Listo, ${primer}!`;
+  if (CONFIG.grabacionUrl) { $("g-ver").href = CONFIG.grabacionUrl; $("g-ver").hidden = false; $("g-done-p").textContent = "Ya puedes ver la grabación de la clase. Está disponible por tiempo limitado. La administración también te escribe por WhatsApp."; }
+  else $("g-done-p").textContent = "La administración te envía la grabación por WhatsApp en las próximas horas. Guarda nuestro número cuando te escribamos.";
+});
+
 /* barra fija en celular: aparece cuando el formulario sale de la vista */
 const bar = $("bar");
+if (despues) { bar.querySelector("span").textContent = "¿Te perdiste la clase?"; const a = bar.querySelector("a"); a.href = "#grabacion"; a.textContent = "Recibir grabación"; a.addEventListener("click", () => $("grab-top").click()); }
 const io = new IntersectionObserver(([en]) => { const show = !en.isIntersecting && innerWidth < 861 && !$("registro").classList.contains("ok"); bar.classList.toggle("show", show); bar.setAttribute("aria-hidden", show ? "false" : "true"); });
 io.observe($("registro"));
 }

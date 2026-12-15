@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Curso de Fix and Flip en español · Taller en vivo con Andrea Heredia</title>
-<meta name="description" content="Curso y taller de Fix and Flip en español, en vivo por Zoom: aprende a encontrar, financiar, remodelar y vender casas en Estados Unidos con Andrea Heredia, La Patrona del Flip. $997.">
+<meta name="description" content="Curso y taller de Fix and Flip en español, en vivo por Zoom: aprende a encontrar, financiar, remodelar y vender casas en Estados Unidos con Andrea Heredia, La Patrona del Flip.">
 <link rel="canonical" href="https://heredia.dariusagency.com/">
 <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
 <meta name="author" content="Andrea Heredia">
@@ -88,6 +88,20 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .hero .who{display:block;margin-top:22px;font-size:14px;color:#c6cfdc;line-height:1.6}
 .hero .who b{color:#fff}
 
+
+/* menú en celular (14-dic) */
+.burger{display:none;width:44px;height:44px;border-radius:10px;border:1.5px solid rgba(255,255,255,.35);background:rgba(7,14,28,.35);color:#fff;align-items:center;justify-content:center;cursor:pointer;flex:none;padding:0}
+.burger:focus-visible{outline:3px solid #ffb27a;outline-offset:2px}
+.drawer{position:absolute;left:0;right:0;top:100%;background:rgba(7,14,28,.97);border-bottom:1px solid rgba(255,255,255,.12);padding:6px max(4vw,18px) 16px;display:none;max-height:calc(100vh - 70px);overflow:auto}
+.drawer.open{display:block}
+.drawer a{display:block;color:#fff;text-decoration:none;font:600 17px Poppins,Inter,sans-serif;padding:14px 2px;border-bottom:1px solid rgba(255,255,255,.08)}
+.drawer a:last-child{border-bottom:0}
+.drawer a.hi{color:#ffb27a}
+.nav.abierto{background:rgba(7,14,28,.97)!important}
+@media(max-width:1080px){.burger{display:inline-flex}}
+.amt b.amt-t{font:800 clamp(20px,2.3vw,28px)/1.2 Poppins,sans-serif;max-width:22em;white-space:normal}
+.card p.now.now-t{font:800 clamp(22px,2.2vw,26px)/1.22 Poppins,sans-serif;margin:16px 0 6px;white-space:normal}
+.card .btn.ghost{margin-top:10px}
 /* barra de precio */
 .pricebar{background:var(--s1);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pricebar .wrap{display:flex;align-items:center;justify-content:space-between;gap:18px 28px;flex-wrap:wrap;padding-top:22px;padding-bottom:22px}
@@ -212,7 +226,7 @@ input,select{width:100%;min-height:48px;padding:10px 12px;border:1.5px solid #cd
 input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
 .err{color:#c8321b;font-size:13px;min-height:18px;margin-top:4px}
 .phone{display:grid;grid-template-columns:110px minmax(0,1fr);gap:8px}
-.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pay{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .pay label{margin:0;display:flex;align-items:center;justify-content:center;text-align:center;min-height:48px;padding:6px 8px;border:1.5px solid #cdd4e0;border-radius:10px;font-size:14px;cursor:pointer;line-height:1.2}
 .pay input{position:absolute;opacity:0;width:1px;height:1px;min-height:0}
 .pay input:checked+label{border-color:var(--org);background:#fff1e8;color:#8a3b08}
@@ -358,7 +372,7 @@ body.conbarra .wafloat{bottom:84px}
    "@id": "https://heredia.dariusagency.com/#pagina",
    "url": "https://heredia.dariusagency.com/",
    "name": "Curso de Fix and Flip en español · Taller en vivo con Andrea Heredia",
-   "description": "Curso y taller de Fix and Flip en español, en vivo por Zoom: aprende a encontrar, financiar, remodelar y vender casas en Estados Unidos con Andrea Heredia, La Patrona del Flip. $997.",
+   "description": "Curso y taller de Fix and Flip en español, en vivo por Zoom: aprende a encontrar, financiar, remodelar y vender casas en Estados Unidos con Andrea Heredia, La Patrona del Flip.",
    "inLanguage": "es",
    "isPartOf": {
     "@id": "https://heredia.dariusagency.com/#web"
@@ -409,8 +423,6 @@ body.conbarra .wafloat{bottom:84px}
     {
      "@type": "Offer",
      "category": "Paid",
-     "price": 997,
-     "priceCurrency": "USD",
      "availability": "https://schema.org/InStock",
      "url": "https://heredia.dariusagency.com/#inscripcion",
      "seller": {
@@ -481,7 +493,7 @@ body.conbarra .wafloat{bottom:84px}
      "name": "¿Cuánto cuesta el curso de Fix and Flip?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "El taller completo cuesta $997 (precio de lanzamiento; el precio regular es $1,200). Incluye 8 clases en vivo por Zoom, las grabaciones, la calculadora de inversiones en Excel, modelos de contratos y el grupo privado de WhatsApp. Si quieres conocer el método antes, hay una clase gratis."
+      "text": "La inversión del taller y sus facilidades de pago se anuncian en la clase gratuita en vivo, donde además conoces el método antes de decidir. Puedes pagar por Zelle, transferencia o en cuotas con Affirm. Incluye 8 clases en vivo por Zoom, las grabaciones, la calculadora de inversiones en Excel, modelos de contratos y el grupo privado de WhatsApp."
      }
     },
     {
@@ -505,7 +517,7 @@ body.conbarra .wafloat{bottom:84px}
      "name": "¿Cómo pago el taller?",
      "acceptedAnswer": {
       "@type": "Answer",
-      "text": "Por Zelle o por transferencia bancaria. Cuando envías tu solicitud, el equipo de Andrea te escribe por WhatsApp con los datos de pago. En esta página no se cobra nada ni se piden datos de tarjeta."
+      "text": "Por Zelle, por transferencia bancaria o en cuotas mensuales con Affirm. Cuando envías tu solicitud, el equipo te escribe por WhatsApp con los datos o el enlace de pago. En esta página no se cobra nada ni se piden datos de tarjeta."
      }
     },
     {
@@ -576,9 +588,28 @@ body.conbarra .wafloat{bottom:84px}
       <span class="sep" aria-hidden="true"></span>
       <a class="btn white" id="wa-nav" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg>WhatsApp</a>
       <a class="btn" href="#inscripcion">Inscribirme</a>
+      <button class="burger" id="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-cel"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
     </nav>
   </div>
+  <div class="drawer" id="menu-cel">
+    <a href="#curso">El curso</a>
+    <a href="#que-es">Qué es el Fix and Flip</a>
+    <a href="#temario">Temario</a>
+    <a href="#andrea">Andrea</a>
+    <a href="#inscripcion">Inscribirme</a>
+    <a class="hi" href="clase-gratis/">Clase gratis · martes 22 de diciembre</a>
+  </div>
 </header>
+<script>
+/* menú en celular: abre y cierra la lista de secciones */
+(function(){
+  var b = document.getElementById("burger"), d = document.getElementById("menu-cel"), n = document.getElementById("nav");
+  function set(o){ d.classList.toggle("open", o); b.setAttribute("aria-expanded", o ? "true" : "false"); b.setAttribute("aria-label", o ? "Cerrar menú" : "Abrir menú"); n.classList.toggle("abierto", o); }
+  b.addEventListener("click", function(){ set(!d.classList.contains("open")); });
+  d.querySelectorAll("a").forEach(function(a){ a.addEventListener("click", function(){ set(false); }); });
+  document.addEventListener("keydown", function(e){ if (e.key === "Escape") set(false); });
+})();
+</script>
 
 <section class="hero" id="inicio">
   <img class="poster" src="media/hero-muro.jpg" alt="" aria-hidden="true">
@@ -594,12 +625,12 @@ body.conbarra .wafloat{bottom:84px}
 <div class="pricebar">
   <div class="wrap">
     <div>
-      <small>Precio de lanzamiento · próximo grupo</small>
-      <div class="amt"><b>$997</b><s>$1,200</s><span class="chip">Ahorras $203</span></div>
+      <small>Próximo grupo · inscripciones abiertas</small>
+      <div class="amt"><b class="amt-t">La inversión y las facilidades de pago se anuncian en la clase gratis</b><span class="chip">Cuotas con Affirm</span></div>
     </div>
     <div class="acts">
-      <a class="btn" href="#inscripcion">Inscribirme ahora</a>
-      <a class="btn ghost" href="clase-gratis/">Ver la clase gratis</a>
+      <a class="btn" href="clase-gratis/">Reservar la clase gratis</a>
+      <a class="btn ghost" href="#inscripcion">Inscribirme</a>
     </div>
   </div>
 </div>
@@ -626,10 +657,9 @@ body.conbarra .wafloat{bottom:84px}
       </div>
     </div>
     <aside class="card" aria-label="Precio del taller">
-      <div class="top"><small>Precio especial</small><span class="chip soft">Lanzamiento</span></div>
-      <s>$1,200</s>
-      <p class="now">$997</p>
-      <p class="note">Precio de lanzamiento · <span id="inicio-txt">próximo grupo</span></p>
+      <div class="top"><small>Próximo grupo</small><span class="chip soft">Cuotas con Affirm</span></div>
+      <p class="now now-t">La inversión se anuncia en la clase gratuita en vivo</p>
+      <p class="note">Inicio: <span id="inicio-txt">próximo grupo</span></p>
       <ul>
         <li>8 clases en vivo por Zoom (16 horas)</li>
         <li>4 semanas · 2 clases por semana</li>
@@ -641,7 +671,8 @@ body.conbarra .wafloat{bottom:84px}
         <li>100% en español</li>
       </ul>
       <a class="btn" href="#inscripcion">Inscribirme</a>
-      <p class="fine">Sin tarjetas en la web: pagas por Zelle o transferencia y lo coordinamos por WhatsApp.</p>
+      <a class="btn ghost" href="clase-gratis/">Reservar la clase gratis</a>
+      <p class="fine">Sin tarjetas en la web: pagas por Zelle, transferencia o en cuotas con Affirm, y lo coordinamos por WhatsApp.</p>
       <a class="ask" id="wa-card" href="#" target="_blank" rel="noopener"><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>¿Dudas? Escríbenos por WhatsApp</a>
     </aside>
   </div>
@@ -735,7 +766,7 @@ body.conbarra .wafloat{bottom:84px}
     </div>
     <ol class="steps">
       <li><h3>Llena tu solicitud</h3><p>Toma un minuto. Nos dices cómo prefieres pagar y separamos tu cupo en el próximo grupo.</p></li>
-      <li><h3>Te escribimos por WhatsApp</h3><p>Confirmamos tu cupo, resolvemos tus dudas y te damos los datos para pagar por Zelle o transferencia.</p></li>
+      <li><h3>Te escribimos por WhatsApp</h3><p>Confirmamos tu cupo, resolvemos tus dudas y te damos los datos para pagar por Zelle, transferencia o en cuotas con Affirm.</p></li>
       <li><h3>Envía tu comprobante y empieza</h3><p>Al confirmar el pago recibes el acceso al grupo privado, el calendario de clases y el material.</p></li>
     </ol>
     <p class="safe"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l8 3v6c0 4.5-3.4 8.3-8 9-4.6-.7-8-4.5-8-9V6z M8.5 12.2l2.4 2.4 4.6-4.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="safe-text">Por tu seguridad: los datos de pago solo se envían desde el WhatsApp oficial de Heredia Fix and Flip, y nunca te pediremos datos de tarjeta ni contraseñas por mensaje.</span></p>
@@ -782,13 +813,13 @@ body.conbarra .wafloat{bottom:84px}
       <ol>
         <li>Envías la solicitud (no pagas nada aquí).</li>
         <li>Te escribimos por WhatsApp y resolvemos tus dudas.</li>
-        <li>Pagas por Zelle o transferencia y recibes tu acceso.</li>
+        <li>Pagas por Zelle, transferencia o en cuotas con Affirm y recibes tu acceso.</li>
       </ol>
     </div>
     <div class="sheet" id="hoja">
       <form id="f" novalidate>
         <h2>Solicitud de inscripción</h2>
-        <p class="sub">Taller de Fix and Flip · $997 · <span id="inicio-form">próximo grupo</span></p>
+        <p class="sub">Taller de Fix and Flip · <span id="inicio-form">próximo grupo</span></p>
         <label for="nombre">Nombre completo</label>
         <input id="nombre" name="nombre" autocomplete="name" required>
         <div class="err" id="e-nombre"></div>
@@ -811,6 +842,7 @@ body.conbarra .wafloat{bottom:84px}
           <div class="pay" id="pago">
             <input type="radio" name="pago" id="p-zelle" value="Zelle"><label for="p-zelle">Zelle</label>
             <input type="radio" name="pago" id="p-trans" value="Transferencia bancaria"><label for="p-trans">Transferencia</label>
+            <input type="radio" name="pago" id="p-affirm" value="Affirm (pago en cuotas)"><label for="p-affirm">Affirm (en cuotas)</label>
             <input type="radio" name="pago" id="p-dudas" value="Quiero hablar antes de pagar"><label for="p-dudas">Primero tengo dudas</label>
           </div>
         </fieldset>
@@ -837,10 +869,10 @@ body.conbarra .wafloat{bottom:84px}
     <div class="head"><span class="eyebrow">Preguntas frecuentes</span><h2>Lo que más nos preguntan del curso</h2></div>
     <div id="faq">
       <details><summary>¿Qué es el Fix and Flip?</summary><p>Es una estrategia de inversión en bienes raíces: compras una casa por debajo de su valor, muchas veces dañada o abandonada, la remodelas y la vendes a un precio mayor. La ganancia sale de la diferencia entre lo que vale terminada (el ARV) y lo que invertiste en compra, obra y gastos.</p></details>
-      <details><summary>¿Cuánto cuesta el curso de Fix and Flip?</summary><p>El taller completo cuesta $997 (precio de lanzamiento; el precio regular es $1,200). Incluye 8 clases en vivo por Zoom, las grabaciones, la calculadora de inversiones en Excel, modelos de contratos y el grupo privado de WhatsApp. Si quieres conocer el método antes, hay una clase gratis.</p></details>
+      <details><summary>¿Cuánto cuesta el curso de Fix and Flip?</summary><p>La inversión del taller y sus facilidades de pago se anuncian en la clase gratuita en vivo, donde además conoces el método antes de decidir. Puedes pagar por Zelle, transferencia o en cuotas con Affirm. Incluye 8 clases en vivo por Zoom, las grabaciones, la calculadora de inversiones en Excel, modelos de contratos y el grupo privado de WhatsApp.</p></details>
       <details><summary>¿El curso es en vivo o grabado?</summary><p>Es en vivo por Zoom: 2 clases por semana durante 4 semanas, 16 horas en total. Todas las clases quedan grabadas para que las veas si no puedes conectarte.</p></details>
       <details><summary>¿Dónde puedo tomar un taller de Fix and Flip en español?</summary><p>Aquí mismo: el taller de Andrea Heredia es 100% en español y en línea, así que lo puedes tomar desde cualquier estado de Estados Unidos o desde fuera del país.</p></details>
-      <details><summary>¿Cómo pago el taller?</summary><p>Por Zelle o por transferencia bancaria. Cuando envías tu solicitud, el equipo de Andrea te escribe por WhatsApp con los datos de pago. En esta página no se cobra nada ni se piden datos de tarjeta.</p></details>
+      <details><summary>¿Cómo pago el taller?</summary><p>Por Zelle, por transferencia bancaria o en cuotas mensuales con Affirm. Cuando envías tu solicitud, el equipo te escribe por WhatsApp con los datos o el enlace de pago. En esta página no se cobra nada ni se piden datos de tarjeta.</p></details>
       <details><summary>¿Cómo sé que el pago es seguro?</summary><p>Los datos de pago solo se envían desde el WhatsApp oficial de Heredia Fix and Flip, +1 (484) 794-0719. Si alguien te escribe desde otro número pidiendo dinero a nombre de Andrea, no pagues y avísanos.</p></details>
       <details><summary>¿Cuándo empieza el próximo grupo?</summary><p>Te confirmamos la fecha de inicio y el horario de las clases por WhatsApp al revisar tu solicitud.</p></details>
       <details><summary>¿Necesito mucho dinero o buen crédito para empezar?</summary><p>No necesariamente. En el taller ves cómo funcionan el Hard Money y los Private Lenders, que prestan según el valor del proyecto y no solo según tu crédito.</p></details>
@@ -871,7 +903,7 @@ body.conbarra .wafloat{bottom:84px}
 </footer>
 
 <a class="wafloat" id="wa-float" href="#" target="_blank" rel="noopener" aria-label="Escríbenos por WhatsApp"><svg width="30" height="30" viewBox="0 0 24 24" aria-hidden="true"><path fill="#fff" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.1-1.2l-.4-.3z"/></svg></a>
-<div class="bar" id="bar" aria-hidden="true"><span><b>$997</b> · Taller de 4 semanas</span><a class="btn" href="#inscripcion" tabindex="-1">Inscribirme</a></div>
+<div class="bar" id="bar" aria-hidden="true"><span><b>Taller</b> · 4 semanas en vivo</span><a class="btn" href="#inscripcion" tabindex="-1">Inscribirme</a></div>
 
 <script>
 {
@@ -934,13 +966,13 @@ const estados = ["Pensilvania","Nueva York","Nueva Jersey","Massachusetts","Conn
 $("estado").insertAdjacentHTML("beforeend", estados.map(e => `<option>${e}</option>`).join(""));
 const contacto = CONFIG.correoContacto || "nuestro WhatsApp";
 $("privacidad").textContent = `Heredia Fix and Flip recoge tu nombre, WhatsApp, correo, estado y forma de pago preferida solo para gestionar tu inscripción, enviarte información del taller y ofertas de nuestros programas educativos. No vendemos ni compartimos tus datos con terceros, salvo las herramientas que usamos para enviarte mensajes y medir nuestros anuncios (como Meta). Puedes pedir que borremos tus datos o darte de baja en cualquier momento respondiendo BAJA a nuestros mensajes o escribiendo a ${contacto}.`;
-$("terminos").textContent = "El curso es educativo. Andrea Heredia comparte su experiencia como inversionista; esto no es asesoría legal, fiscal ni financiera. Enviar la solicitud no te obliga a pagar: tu inscripción queda confirmada cuando el equipo de Heredia Fix and Flip recibe y confirma tu pago por Zelle o transferencia, coordinado por su WhatsApp oficial. Los casos mostrados son proyectos reales de Andrea y no garantizan resultados: cada inversión tiene riesgos y los resultados dependen de cada persona, del mercado y de sus decisiones.";
+$("terminos").textContent = "El curso es educativo. Andrea Heredia comparte su experiencia como inversionista; esto no es asesoría legal, fiscal ni financiera. Enviar la solicitud no te obliga a pagar: tu inscripción queda confirmada cuando el equipo de Heredia Fix and Flip recibe y confirma tu pago por Zelle, transferencia o Affirm, coordinado por su WhatsApp oficial. Los casos mostrados son proyectos reales de Andrea y no garantizan resultados: cada inversión tiene riesgos y los resultados dependen de cada persona, del mercado y de sus decisiones.";
 
 /* Píxel de Meta */
 if (CONFIG.pixelId) {
   try {
     !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version="2.0";n.queue=[];t=b.createElement(e);t.async=!0;t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,"script","https://connect.facebook.net/en_US/fbevents.js");
-    fbq("init", CONFIG.pixelId); fbq("track", "PageView"); fbq("track", "ViewContent", {content_name: "Curso Fix and Flip", value: 997, currency: "USD"});
+    fbq("init", CONFIG.pixelId); fbq("track", "PageView"); fbq("track", "ViewContent", {content_name: "Curso Fix and Flip"});
   } catch (err) {}
 }
 function track(ev, params, custom){ try { if (window.fbq) fbq(custom ? "trackCustom" : "track", ev, params || {}); } catch (err) {} }
@@ -976,7 +1008,7 @@ f.addEventListener("submit", async e => {
   const phone = $("pais").value + " " + $("tel").value.replace(/[^\d]/g, "");
   const origen = [qs.get("utm_source") || "directo", qs.get("utm_campaign") && "campaña " + qs.get("utm_campaign"), qs.get("utm_content") && "anuncio " + qs.get("utm_content")].filter(Boolean).join(" · ");
   const message = [
-    "TALLER $997 – quiere inscribirse",
+    "TALLER – quiere inscribirse",
     `Pago preferido: ${forma}`,
     `Grupo: ${CONFIG.inicioTaller || "próximo grupo"}`,
     `Estado: ${$("estado").value}`,
@@ -992,11 +1024,11 @@ f.addEventListener("submit", async e => {
     $("send-err").textContent = (err && err.message && !/fetch|network/i.test(err.message) ? err.message : "No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.");
     return;
   }
-  track("SubmitApplication", {content_name: "Taller Fix and Flip", value: 997, currency: "USD"});
+  track("SubmitApplication", {content_name: "Taller Fix and Flip"});
   const primer = nombre.split(/\s+/)[0];
   const texto = forma === "Quiero hablar antes de pagar"
-    ? `Hola, soy ${nombre}. Acabo de enviar la solicitud del taller de Fix and Flip ($997) y tengo unas preguntas antes de inscribirme.`
-    : `Hola, soy ${nombre}. Acabo de enviar la solicitud del taller de Fix and Flip ($997) y quiero completar mi inscripción. Prefiero pagar por ${forma}.`;
+    ? `Hola, soy ${nombre}. Acabo de enviar la solicitud del taller de Fix and Flip y tengo unas preguntas antes de inscribirme.`
+    : `Hola, soy ${nombre}. Acabo de enviar la solicitud del taller de Fix and Flip y quiero completar mi inscripción. Prefiero pagar por ${forma}.`;
   $("wa").href = `https://wa.me/${n}?text=${encodeURIComponent(texto)}`;
   $("done-text").textContent = `Gracias, ${primer}. Último paso: escríbenos por WhatsApp con el botón de abajo para recibir los datos de pago y confirmar tu cupo.`;
   $("wa").addEventListener("click", () => track("Contact", {content_name: "Taller Fix and Flip"}));

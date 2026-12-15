@@ -21,7 +21,7 @@
     text: "Déjanos tu WhatsApp y el equipo de Andrea te escribe para resolverlas. Sin compromiso.",
     btn: "Que me escriban",
     alt: '<a class="hs-alt" href="' + CLASE + '">Prefiero empezar por la clase gratis →</a>',
-    msg: "TALLER $997 – pidió que le escriban (ventana de salida)",
+    msg: "TALLER – pidió que le escriban (ventana de salida)",
     ev: "Contact",
     wa: "Hola, quiero información del taller de Fix and Flip de Andrea Heredia."
   } : {

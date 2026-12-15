@@ -1077,6 +1077,8 @@ f.addEventListener("submit", async e => {
   $("wa").addEventListener("click", () => track("Contact", {content_name: "Taller Fix and Flip"}));
   $("hoja").classList.add("ok");
   $("hoja").scrollIntoView({block: "center"});
+  /* pasa solo al WhatsApp de la administración con su nombre ya escrito (salida.js trae la cuenta atrás) */
+  if (window.hcIrWhatsApp) window.hcIrWhatsApp($("wa").href, document.querySelector("#hoja .done")); else setTimeout(() => { location.href = $("wa").href; }, 4000);
 });
 
 /* barra fija en celular: aparece al pasar la portada y se oculta al llegar a la solicitud */

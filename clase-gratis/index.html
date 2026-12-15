@@ -217,7 +217,8 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .wm .wm-hc{font:700 30px/1 Cinzel,Georgia,serif;letter-spacing:.02em;background:linear-gradient(180deg,#f7dc8f 0%,#d4a548 55%,#a87a2c 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
 .wm .wm-t{font:600 9.5px/1 Cinzel,Georgia,serif;letter-spacing:.24em;text-transform:uppercase;color:#e3c27a;white-space:nowrap}
 @media(max-width:600px){.wm .wm-hc{font-size:25px}.wm .wm-t{font-size:8px;letter-spacing:.2em}}
-.btn.ghost{color:#fff}.btn.wa{color:#fff}
+.btn.ghost{color:#fff}.btn.wa{color:#fff;background:#1f9d55}.btn.wa:hover{background:#178246}
+.grab .gdone .btn{width:100%;max-width:420px}
 :root[data-theme=dark] .steps li::before{color:#111}
 @media (prefers-color-scheme:dark){:root:not([data-theme=light]) .steps li::before{color:#111}}
 /* menú en celular (14-dic) */
@@ -554,7 +555,8 @@ html{scroll-padding-top:86px}
       <div class="gdone" id="g-done" role="status" aria-live="polite" hidden>
         <h3 id="g-done-t">¡Listo!</h3>
         <p id="g-done-p">La administración te envía la grabación por WhatsApp en las próximas horas.</p>
-        <a class="btn" id="g-ver" href="#" target="_blank" rel="noopener" hidden>Ver la grabación ahora</a>
+        <a class="btn" id="g-ver" href="#" target="_blank" rel="noopener" hidden data-quedarse>Ver la grabación ahora</a>
+        <a class="btn wa" id="g-wa" href="#" target="_blank" rel="noopener">Escribir a la administración por WhatsApp</a>
       </div>
     </div>
   </div>
@@ -629,11 +631,11 @@ html{scroll-padding-top:86px}
           <div class="regalo-box">
             <b>Tu regalo ya está listo</b>
             <span>Calculadora de Fix &amp; Flip en Excel: mete los números de cualquier casa y te dice cuánto ganas y cuánto ofrecer.</span>
-            <a class="btn" id="descarga" href="../descargas/calculadora-fix-and-flip-heredia.xlsx" download><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar calculadora</a>
+            <a class="btn" id="descarga" href="../descargas/calculadora-fix-and-flip-heredia.xlsx" download data-quedarse><svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0l-5-5m5 5l5-5M4 19h16" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>Descargar calculadora</a>
           </div>
           <a class="btn wa" id="wa" href="#" target="_blank" rel="noopener">Unirme al grupo de WhatsApp</a>
-          <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener">Agregar la clase a mi calendario</a>
-          <p class="fine"><a class="tlink2" href="../#curso">¿Ya estás decidido? Mira el taller completo de 4 semanas →</a></p>
+          <a class="btn ghost" id="cal" href="#" target="_blank" rel="noopener" data-quedarse>Agregar la clase a mi calendario</a>
+          <p class="fine" data-redir-antes><a class="tlink2" href="../#curso">¿Ya estás decidido? Mira el taller completo de 4 semanas →</a></p>
           <p class="fine" id="wa-fine">Si el botón no abre, copia este enlace: <span id="walink"></span></p>
         </div>
       </div>
@@ -829,6 +831,7 @@ const CONFIG = {
   grabacionUrl: "",                            // enlace de la grabación (YouTube oculto, Drive o Zoom); vacío = la administración la manda por WhatsApp
   grabacionDesdeMin: 120,                      // minutos después del inicio en que aparece «¿Te perdiste la clase?» (pruebas: ?grabacion=1)
   zoomTexto: "Clase en vivo por Zoom",
+  whatsappAdmin: "14847940719",               // WhatsApp de la administración (Andrea): al registrarse la persona pasa sola a este chat
   whatsappGrupo: "",                           // enlace del grupo de WhatsApp (https://chat.whatsapp.com/...); vacío = «te escribimos por WhatsApp»
   daribooForm: "https://dariboo.app/api/public/form/Y9U71_Jh-ybw",  // formulario del cliente 54 «H&C Flip Academy» en dariboo: cada registro entra a su CRM
   endpoint: "",                                // opcional: además, URL del Apps Script de Google Sheets (registros-google-sheets.gs)
@@ -903,10 +906,10 @@ if (CONFIG.whatsappGrupo) {
   $("walink").textContent = CONFIG.whatsappGrupo;
 } else {
   /* sin grupo todavía: confirmamos el cupo y avisamos que le escribimos */
-  $("wa").remove(); $("wa-fine").remove();
+  $("wa").textContent = "Escribir a la administración por WhatsApp"; $("wa-fine").remove();
   $("done-step").textContent = "Cupo reservado";
   $("done-title").textContent = "¡Listo, tu cupo está reservado!";
-  $("done-text").textContent = "La administración se pondrá en contacto contigo por WhatsApp en menos de 24 horas con los siguientes pasos y el enlace de Zoom. Guarda nuestro número cuando te escribamos.";
+  $("done-text").textContent = "Último paso: escríbele a la administración por WhatsApp para confirmar tu cupo. Por ese chat te llegan el enlace de Zoom y los recordatorios.";
 }
 $("year").textContent = new Date().getFullYear();
 
@@ -1006,6 +1009,10 @@ f.addEventListener("submit", async e => {
   track("Lead");
   $("registro").classList.add("ok");
   $("registro").scrollIntoView({block:"start"});
+  /* 3) pasa solo al WhatsApp de la administración con su nombre ya escrito */
+  const waAdmin = "https://wa.me/" + CONFIG.whatsappAdmin + "?text=" + encodeURIComponent(`Hola, soy ${data.nombre}. Me acabo de registrar en la clase gratis de Fix and Flip${okDate && !despues ? " del " + dia : ""}.`);
+  if (!CONFIG.whatsappGrupo) $("wa").href = waAdmin;
+  if (window.hcIrWhatsApp) window.hcIrWhatsApp(waAdmin, document.querySelector("#registro .done")); else setTimeout(() => { location.href = waAdmin; }, 4000);
 });
 if ($("wa")) $("wa").addEventListener("click", () => track("UnioWhatsApp", true));
 $("descarga").addEventListener("click", () => track("DescargaCalculadora", true));
@@ -1042,6 +1049,9 @@ gf.addEventListener("submit", async e => {
   $("g-done-t").textContent = `¡Listo, ${primer}!`;
   if (CONFIG.grabacionUrl) { $("g-ver").href = CONFIG.grabacionUrl; $("g-ver").hidden = false; $("g-done-p").textContent = "Ya puedes ver la grabación de la clase. Está disponible por tiempo limitado. La administración también te escribe por WhatsApp."; }
   else $("g-done-p").textContent = "La administración te envía la grabación por WhatsApp en las próximas horas. Guarda nuestro número cuando te escribamos.";
+  const gWa = "https://wa.me/" + CONFIG.whatsappAdmin + "?text=" + encodeURIComponent(`Hola, soy ${nombre}. Me perdí la clase gratis de Fix and Flip y quiero la grabación.`);
+  $("g-wa").href = gWa;
+  if (window.hcIrWhatsApp) window.hcIrWhatsApp(gWa, $("g-done"), CONFIG.grabacionUrl ? 8 : 5); else setTimeout(() => { location.href = gWa; }, 4000);
 });
 
 /* barra fija en celular: aparece cuando el formulario sale de la vista */

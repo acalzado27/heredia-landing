@@ -4,6 +4,38 @@
    - Celular: sube rápido después de haber bajado, o lleva 3 minutos en la página sin llenar nada.
    Nunca sale si ya se registró, si está llenando el formulario o si el formulario está en pantalla.
    Uso: <script src="salida.js" data-modo="curso|clase" data-form="URL de dariboo" data-wa="14847940719" defer></script> */
+/* 15-dic (pedido de Andrea): al registrarse, la persona pasa sola al WhatsApp de la administración.
+   window.hcIrWhatsApp(url, caja): pone en «caja» una cuenta atrás de 5 s con «Quedarme aquí» y luego abre el chat
+   en la misma pestaña (abrirlo en otra la bloquea el navegador porque ya no viene de un clic).
+   Se cancela si la persona toca algo con data-quedarse (descargar la calculadora, ver la grabación…). */
+(function () {
+  "use strict";
+  if (!document.getElementById("hc-redir-css")) {
+    var st = document.createElement("style"); st.id = "hc-redir-css";
+    st.textContent = ".hc-redir{margin:14px auto 0;font-size:14px;line-height:1.45;opacity:.85;max-width:420px}" +
+      ".hc-redir b{font-variant-numeric:tabular-nums}" +
+      ".hc-redir button{background:none;border:0;padding:4px 2px;margin-left:6px;color:inherit;font:inherit;font-weight:600;text-decoration:underline;cursor:pointer}";
+    document.head.appendChild(st);
+  }
+  window.hcIrWhatsApp = function (url, caja, seg) {
+    seg = seg || 5;
+    var p = document.createElement("p"); p.className = "hc-redir"; p.setAttribute("aria-live", "polite");
+    p.innerHTML = 'Te llevamos al WhatsApp de la administración en <b></b> s… <button type="button">Quedarme aquí</button>';
+    var ref = caja && caja.querySelector("[data-redir-antes]");
+    if (ref) caja.insertBefore(p, ref); else (caja || document.body).appendChild(p);
+    var b = p.querySelector("b"), t = null, n = seg;
+    var parar = function (msg) { clearInterval(t); t = null; p.textContent = msg || "Cuando quieras, toca el botón de WhatsApp para escribirnos."; };
+    b.textContent = n;
+    p.querySelector("button").addEventListener("click", function () { parar(); });
+    if (caja) caja.querySelectorAll("[data-quedarse]").forEach(function (el) { el.addEventListener("click", function () { if (t) parar(); }); });
+    t = setInterval(function () {
+      n -= 1; b.textContent = Math.max(n, 0);
+      if (n <= 0) { clearInterval(t); t = null; p.textContent = "Abriendo WhatsApp…"; location.href = url; }
+    }, 1000);
+    return parar;
+  };
+})();
+
 (function () {
   "use strict";
   var me = document.currentScript;
@@ -116,7 +148,7 @@
             '<a class="hs-btn hs-dl" href="' + DESCARGA + '" download>Descargar la calculadora (Excel)</a>'
           : '<p>Te escribimos por WhatsApp muy pronto. Si quieres adelantarte, escríbenos tú.</p>') +
           '<a class="hs-btn wa hs-wa" target="_blank" rel="noopener">Escribir por WhatsApp</a>' +
-          '<div class="hs-pie"><span></span><button class="hs-no" type="button">Cerrar</button></div>' +
+          '<div class="hs-pie" data-redir-antes><span></span><button class="hs-no" type="button" data-quedarse>Cerrar</button></div>' +
         '</div>' +
       '</div>';
     document.body.appendChild(raiz);
@@ -168,10 +200,12 @@
         guardar(OK); track(T.ev);
         q(".hs-paso1").hidden = true; q(".hs-paso2").hidden = false;
         q(".hs-gracias").textContent = "¡Gracias, " + nombre.split(" ")[0] + "!";
-        q(".hs-wa").href = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.wa + " Soy " + nombre + ".");
+        var waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.wa + " Soy " + nombre + ".");
+        q(".hs-wa").href = waUrl;
         var dl = q(".hs-dl");
-        if (dl) dl.addEventListener("click", function () { track("DescargaCalculadora", true); });
+        if (dl) { dl.setAttribute("data-quedarse", ""); dl.addEventListener("click", function () { track("DescargaCalculadora", true); }); }
         (dl || q(".hs-wa")).focus({ preventScroll: true });
+        window.hcIrWhatsApp(waUrl, q(".hs-paso2"));
       })
       .catch(function (x) {
         btn.disabled = false; btn.textContent = T.btn;

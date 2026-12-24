@@ -1067,6 +1067,7 @@ f.addEventListener("submit", async e => {
     $("send-err").textContent = (err && err.message && !/fetch|network/i.test(err.message) ? err.message : "No pudimos enviar tu solicitud. Revisa tu conexión e inténtalo otra vez.");
     return;
   }
+  if (window.hcHoja) window.hcHoja({nombre, whatsapp: phone, email: $("email").value.trim(), interes: "Taller", estado: $("estado").value, detalle: "Pago preferido: " + forma, origen, website: $("website").value});
   track("SubmitApplication", {content_name: "Taller Fix and Flip"});
   const primer = nombre.split(/\s+/)[0];
   const texto = forma === "Quiero hablar antes de pagar"
@@ -1088,6 +1089,6 @@ new IntersectionObserver(([en]) => { pastHero = !en.isIntersecting; upd(); }).ob
 new IntersectionObserver(([en]) => { atForm = en.isIntersecting; upd(); }).observe($("inscripcion"));
 }
 </script>
-<script src="salida.js" data-modo="curso" data-clase="clase-gratis/" defer></script>
+<script src="salida.js?v=1224" data-modo="curso" data-clase="clase-gratis/" defer></script>
 </body>
 </html>

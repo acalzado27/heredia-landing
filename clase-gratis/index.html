@@ -835,7 +835,6 @@ const CONFIG = {
   whatsappAdmin: "14847940719",               // WhatsApp de la administración (Andrea): al registrarse la persona pasa sola a este chat
   whatsappGrupo: "",                           // enlace del grupo de WhatsApp (https://chat.whatsapp.com/...); vacío = «te escribimos por WhatsApp»
   daribooForm: "https://dariboo.app/api/public/form/Y9U71_Jh-ybw",  // formulario del cliente 54 «H&C Flip Academy» en dariboo: cada registro entra a su CRM
-  endpoint: "",                                // opcional: además, URL del Apps Script de Google Sheets (registros-google-sheets.gs)
   pixelId: "",                                 // ID del Píxel de Meta
   regalo: "Regalo al registrarte: la calculadora de Fix & Flip en Excel, para descargar al instante",
   correoContacto: "",                          // correo para privacidad y bajas
@@ -1005,8 +1004,8 @@ f.addEventListener("submit", async e => {
       return;
     }
   }
-  /* 2) copia opcional en Google Sheets */
-  if (CONFIG.endpoint) { try { await fetch(CONFIG.endpoint, {method:"POST", mode:"no-cors", headers:{"Content-Type":"text/plain"}, body: JSON.stringify(data)}); } catch (err) {} }
+  /* 2) copia en la hoja de Google (salida.js) */
+  if (window.hcHoja) window.hcHoja({nombre: data.nombre, whatsapp: $("pais").value + " " + $("tel").value.replace(/[^\d]/g, ""), email: data.email, interes: "Clase gratis", estado: data.estado, detalle: data.etapa, origen: [data.utm_source, data.utm_campaign && "campaña " + data.utm_campaign, data.utm_content && "anuncio " + data.utm_content].filter(Boolean).join(" · "), website: $("website").value});
   track("Lead");
   $("registro").classList.add("ok");
   $("registro").scrollIntoView({block:"start"});
@@ -1044,6 +1043,7 @@ gf.addEventListener("submit", async e => {
     $("g-send-err").textContent = (err && err.message && !/fetch|network/i.test(err.message) ? err.message : "No pudimos enviar tu pedido. Revisa tu conexión e inténtalo otra vez.");
     return;
   }
+  if (window.hcHoja) window.hcHoja({nombre, whatsapp: phone, interes: "Grabación de la clase", origen, website: $("g-website").value});
   track("PidioGrabacion", true);
   const primer = nombre.split(/\s+/)[0];
   gf.hidden = true; $("g-done").hidden = false;
@@ -1062,6 +1062,6 @@ const io = new IntersectionObserver(([en]) => { const show = !en.isIntersecting 
 io.observe($("registro"));
 }
 </script>
-<script src="../salida.js" data-modo="clase" data-descarga="../descargas/calculadora-fix-and-flip-heredia.xlsx" defer></script>
+<script src="../salida.js?v=1224" data-modo="clase" data-descarga="../descargas/calculadora-fix-and-flip-heredia.xlsx" defer></script>
 </body>
 </html>

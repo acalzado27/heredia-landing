@@ -36,6 +36,14 @@
   };
 })();
 
+/* 24-dic: copia de cada registro en la hoja de Google «Registros web – H&C Flip Academy».
+   Va después de que dariboo lo guarda y nunca frena a la persona: si la hoja falla, el registro sigue en dariboo. */
+window.hcHoja = function (d) {
+  try {
+    fetch("https://script.google.com/macros/s/AKfycbw1ijuIfKVc-JqA5wB5U-07j9XfRg5OGhkx3vZ3aBzaB13jvR8-Wc_Qhmzzc53KzeVm/exec", { method: "POST", mode: "no-cors", keepalive: true, headers: { "Content-Type": "text/plain;charset=utf-8" }, body: JSON.stringify(d) }).catch(function () {});
+  } catch (e) {}
+};
+
 (function () {
   "use strict";
   var me = document.currentScript;
@@ -198,6 +206,7 @@
       .then(function (r) { if (!r.ok) return r.json().catch(function () { return {}; }).then(function (j) { throw new Error(j.error || "No pudimos enviar tus datos."); }); })
       .then(function () {
         guardar(OK); track(T.ev);
+        window.hcHoja({ nombre: nombre, whatsapp: pais + " " + num, interes: modo === "curso" ? "Taller (registro rápido)" : "Clase gratis (registro rápido)", detalle: "Ventana de salida", origen: origen, website: q("#hs-hp").value });
         q(".hs-paso1").hidden = true; q(".hs-paso2").hidden = false;
         q(".hs-gracias").textContent = "¡Gracias, " + nombre.split(" ")[0] + "!";
         var waUrl = "https://wa.me/" + WA + "?text=" + encodeURIComponent(T.wa + " Soy " + nombre + ".");

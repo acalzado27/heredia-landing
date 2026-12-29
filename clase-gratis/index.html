@@ -150,11 +150,11 @@ input[aria-invalid=true],select[aria-invalid=true]{border-color:#c8321b}
 .was{color:#d2ccc0;font-size:15px}.was s{white-space:nowrap}
 .price .btn{width:100%;margin-top:20px}
 .price .note{font-size:13px;color:#d2ccc0;margin-top:10px;text-align:center}
-.bio{display:grid;grid-template-columns:minmax(0,.7fr) minmax(0,1.3fr);gap:clamp(24px,4vw,56px);align-items:center}
-.portrait{aspect-ratio:4/5;max-width:360px;width:100%;border-radius:20px;overflow:hidden;position:relative;background:var(--navy)}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .badge{position:absolute;left:14px;bottom:14px;background:var(--org);color:#111;border-radius:12px;padding:8px 14px;font:800 15px Poppins,sans-serif}
-.portrait.pend{background:var(--soft)}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.duo figure{margin:0;aspect-ratio:4/5;border-radius:18px;overflow:hidden;position:relative;background:var(--navy)}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo figcaption{position:absolute;left:10px;bottom:10px;background:var(--org);color:#111;border-radius:10px;padding:6px 12px;font:700 14px Poppins,sans-serif}
 .bio p+p{margin-top:14px}.bio .big{font-size:22px;font-weight:600;font-family:Poppins,sans-serif;line-height:1.3;margin-top:16px}
 .fit{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .fit>div{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:22px}
@@ -208,7 +208,7 @@ footer{padding:28px max(5vw,16px) 90px;font-size:13px;color:var(--mute);text-ali
 .tlink2{color:#8a6418;font-weight:600}
 @media(max-width:860px){.obra{grid-template-columns:minmax(0,1fr)}.player{max-width:340px}}
 @media(max-width:600px){.reel{flex-direction:column;align-items:flex-start}.phone-v{width:min(200px,56vw)}.shots{gap:8px}}
-@media(max-width:860px){.grid,.offer,.bio{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}.jump{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:860px){.grid,.offer,.bio{grid-template-columns:minmax(0,1fr)}.duo{max-width:560px;width:100%;margin:0 auto}.jump{display:inline-flex}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.steps{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:600px){.fit{grid-template-columns:minmax(0,1fr)}.logo img{height:42px}.lead{font-size:17px}}
 
 
@@ -747,7 +747,10 @@ html{scroll-padding-top:86px}
 
 <section class="band" id="instructora">
   <div class="wrap bio">
-    <div id="portrait"></div>
+    <div class="duo">
+      <figure><img src="../media/andrea.jpg" alt="Andrea Heredia, La Patrona del Flip" width="640" height="800" loading="lazy"><figcaption>Andrea Heredia</figcaption></figure>
+      <figure><img src="../media/stacey.jpg" alt="Stacey Cruz, socia de H&amp;C Flip Academy" width="800" height="1000" loading="lazy"><figcaption>Stacey Cruz</figcaption></figure>
+    </div>
     <div>
       <h2>Quiénes te van a enseñar</h2>
       <p class="big">Andrea Heredia y Stacey Cruz, las socias de H&amp;C Flip Academy.</p>
@@ -839,8 +842,6 @@ const CONFIG = {
   regalo: "Regalo al registrarte: la calculadora de Fix & Flip en Excel, para descargar al instante",
   correoContacto: "",                          // correo para privacidad y bajas
   videoYoutube: "",                            // enlace de YouTube del video de 60 a 90 s
-  fotoAndrea: "",                              // URL de la foto de Andrea (vertical)
-  fotoProyecto: "../media/cocina-isla.jpg",       // mientras no haya foto de Andrea: una de sus obras
   cifras: [
     {n: "16", t: "años invirtiendo en EE. UU."},
     {n: "", t: "casas compradas"},
@@ -939,10 +940,6 @@ if (casos.length) {
   }).join("");
 } else $("casos").remove();
 
-/* foto de Andrea */
-if (CONFIG.fotoAndrea) $("portrait").outerHTML = `<div class="portrait"><img src="${esc(CONFIG.fotoAndrea)}" alt="Andrea Heredia" loading="lazy"><span class="badge">16 años invirtiendo</span></div>`;
-else if (CONFIG.fotoProyecto) $("portrait").outerHTML = `<div class="portrait"><img src="${esc(CONFIG.fotoProyecto)}" alt="Cocina de una casa remodelada por Andrea Heredia" loading="lazy"><span class="badge">16 años invirtiendo</span></div>`;
-else $("portrait").outerHTML = draft ? '<div class="portrait pend">Foto vertical de Andrea en una obra o frente a una casa</div>' : "";
 
 /* listas */
 const estados = ["Pensilvania","Nueva York","Nueva Jersey","Massachusetts","Connecticut","Rhode Island","Florida","Texas","Georgia","Carolina del Norte","Maryland","Virginia","Delaware","Ohio","Illinois","California","Otro estado","Vivo fuera de EE. UU."];

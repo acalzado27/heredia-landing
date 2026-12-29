@@ -202,12 +202,17 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .shots figcaption{position:absolute;left:8px;bottom:8px;background:rgba(5,5,5,.8);color:#fff;font-size:12px;font-weight:600;padding:3px 10px;border-radius:999px}
 
 /* instructora */
-.bio{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,4vw,64px);align-items:center}
+.bio{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,4vw,64px);align-items:center}
 .bio .big{font:600 22px/1.35 Poppins,sans-serif;margin:16px 0}
 .bio p{color:#d1ccc1;font-size:17px}.bio p+p{margin-top:14px}
-.portrait{aspect-ratio:4/5;max-width:420px;width:100%;margin-left:auto;border-radius:24px;overflow:hidden;position:relative;background:var(--s2);border:1px solid var(--line)}
-.portrait img{width:100%;height:100%;object-fit:cover;display:block}
-.portrait .badge{position:absolute;left:16px;bottom:16px;background:var(--org);color:#111;border-radius:12px;padding:9px 15px;font:700 15px Poppins,sans-serif}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.duo figure{margin:0;aspect-ratio:4/5;border-radius:20px;overflow:hidden;position:relative;background:var(--s2);border:1px solid var(--line)}
+.duo img{width:100%;height:100%;object-fit:cover;display:block}
+.duo figcaption{position:absolute;left:10px;bottom:10px;background:var(--org);color:#111;border-radius:10px;padding:6px 12px;font:700 14px Poppins,sans-serif}
+.caras{display:flex;justify-content:center;margin-top:22px}
+.hero .caras+.who{margin-top:12px}
+.caras img{width:64px;height:64px;border-radius:50%;object-fit:cover;border:2px solid var(--org);display:block}
+.caras img+img{margin-left:-12px}
 .nums{display:flex;gap:28px;flex-wrap:wrap;margin-top:26px;padding-top:22px;border-top:1px solid var(--line)}
 .nums b{display:block;font:800 34px/1 Poppins,sans-serif;color:var(--org)}
 .nums span{font-size:14px;color:var(--mute)}
@@ -287,7 +292,7 @@ body.conbarra .wafloat{bottom:84px}
   .course,.obra,.bio,.agrid,.def,.free{grid-template-columns:minmax(0,1fr)}
   .card{position:static}
   .feats,.steps,.mods{grid-template-columns:minmax(0,1fr)}
-  .portrait{margin:0 auto;max-width:340px}
+  .duo{max-width:560px;width:100%;margin:0 auto}
   .player{max-width:320px}
   .fcols{grid-template-columns:minmax(0,1fr)}
 }
@@ -659,6 +664,7 @@ body.conbarra .wafloat{bottom:84px}
     <span class="eyebrow">Taller en vivo por Zoom · 100% en español</span>
     <h1>Curso de <span>Fix and Flip</span> en español</h1>
     <p>Aprende a encontrar, financiar, remodelar y vender casas en Estados Unidos con alguien que lo hace todos los días.</p>
+    <div class="caras" aria-hidden="true"><img src="media/andrea-cara.jpg" alt="" width="160" height="160"><img src="media/stacey-cara.jpg" alt="" width="160" height="160"></div>
     <p class="who">Con <b>Andrea Heredia</b>, La Patrona del Flip, y <b>Stacey Cruz</b> · H&amp;C Flip Academy</p>
   </div>
 </section>
@@ -795,7 +801,10 @@ body.conbarra .wafloat{bottom:84px}
       <p>En sus clases no vas a escuchar teoría de libro: vas a ver casas reales, números reales y los errores que ya cometieron para que tú no los repitas.</p>
       <div class="nums"><div><b>16</b><span>años invirtiendo</span></div><div><b>2</b><span>semanas de taller</span></div><div><b>100%</b><span>en español</span></div></div>
     </div>
-    <div id="portrait"></div>
+    <div class="duo">
+      <figure><img src="media/andrea.jpg" alt="Andrea Heredia, La Patrona del Flip" width="640" height="800" loading="lazy"><figcaption>Andrea Heredia</figcaption></figure>
+      <figure><img src="media/stacey.jpg" alt="Stacey Cruz, socia de H&amp;C Flip Academy" width="800" height="1000" loading="lazy"><figcaption>Stacey Cruz</figcaption></figure>
+    </div>
   </div>
 </section>
 
@@ -956,9 +965,7 @@ const CONFIG = {
   inicioTaller: "",               // fecha de inicio del próximo grupo, p. ej. "Lunes 12 de enero de 2027"; vacío = «próximo grupo»
   daribooForm: "https://dariboo.app/api/public/form/Y9U71_Jh-ybw",  // cliente 54 «H&C Flip Academy» en dariboo
   pixelId: "",                    // ID del Píxel de Meta
-  correoContacto: "",
-  fotoAndrea: "",                 // foto vertical de Andrea (cuando la tengamos)
-  fotoProyecto: "media/cocina-isla.jpg"
+  correoContacto: ""
 };
 
 const $ = id => document.getElementById(id);
@@ -990,10 +997,6 @@ if (reduce) { mv.removeAttribute("autoplay"); mv.pause(); setPP(false); }
 /* casa terminada con sonido */
 const pl = $("player"), ov = $("obra-video");
 $("play").addEventListener("click", () => { pl.classList.add("on"); ov.controls = true; ov.play().catch(() => {}); });
-
-/* foto */
-const foto = CONFIG.fotoAndrea || CONFIG.fotoProyecto;
-$("portrait").outerHTML = foto ? `<div class="portrait"><img src="${esc(foto)}" alt="${CONFIG.fotoAndrea ? "Andrea Heredia, La Patrona del Flip" : "Cocina de una casa remodelada por Andrea Heredia"}" loading="lazy"><span class="badge">16 años invirtiendo</span></div>` : "";
 
 /* WhatsApp oficial: botones, aviso de seguridad y pie */
 const n = CONFIG.whatsappVentas.replace(/\D/g, "");
